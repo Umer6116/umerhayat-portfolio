@@ -132,7 +132,7 @@ a{color:inherit}::selection{background:var(--y);color:#000}
 </header>
 
 <style>
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px}
 .stats div{padding:24px 22px;border-right:1px solid var(--edge)}.stats div:last-child{border:0}
 .stats b{display:block;font:800 clamp(34px,4.4vw,52px)/1 Sora,sans-serif;letter-spacing:-.03em}
 .stats div:nth-child(1) b{color:var(--y)}.stats div:nth-child(2) b{color:var(--g)}.stats div:nth-child(3) b{color:var(--r)}
@@ -142,7 +142,7 @@ a{color:inherit}::selection{background:var(--y);color:#000}
 .marquee span{font:600 18px Sora,sans-serif;color:var(--dim);white-space:nowrap}.marquee span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:16px;vertical-align:middle}
 .marquee:hover div{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-right:0;border-bottom:1px solid var(--edge)}.stats div:last-child{grid-column:1/-1;border:0}}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-right:0;border-bottom:1px solid var(--edge)}.stats div:nth-last-child(-n+2){border-bottom:0}}
 </style>
 <section id="stats" style="padding:0 0 20px"><div class="wrap">
   <div class="stats glass rv" id="statBox"></div>
@@ -462,14 +462,14 @@ function render(){
   $('status').querySelector('span').textContent=P.status||'';$('status').style.display=P.status?'':'none';
   if(P.photo&&P.photoCutout){$('disc').innerHTML='';$('cut').hidden=false;$('cut').innerHTML=`<img src="${esc(P.photo)}" alt="${esc(P.name)}">`}
   else{$('cut').hidden=true;$('disc').innerHTML=P.photo?`<img src="${esc(P.photo)}" alt="${esc(P.name)}">`:`<span class="mono">${ini}</span>`}
-  const yrs=ps.map(p=>+p.year).filter(Boolean),{m:co}=coauthors();
+  const yrs=ps.map(p=>+p.year).filter(Boolean);
   $('b1').innerHTML=`<b>${ps.length}</b> papers<small>peer-reviewed</small>`;
   $('b2').innerHTML=`CLIMEX · MaxEnt · ArcGIS<small>core toolkit</small>`;
   $('b3').innerHTML=`${esc(P.location||'')}<small>${yrs.length?'publishing since '+Math.min(...yrs):''}</small>`;
   $('hCtas').innerHTML=`<a class="btn y mag" href="#papers">${I.doc} Explore papers</a>`+(list(P.email)[0]?`<a class="btn mag" href="mailto:${esc(list(P.email)[0])}">${I.mail} Contact</a>`:'')+(P.cv?`<a class="btn mag" href="${esc(P.cv)}">Download CV</a>`:'');
   $('social').innerHTML=(D.links||[]).map(l=>`<a class="glass" href="${esc(l.url)}" aria-label="${esc(l.label)}" title="${esc(l.label)}">${linkIcon(l.url)}</a>`).join('');
   const js=[...new Set(ps.map(p=>p.journal).filter(Boolean))];
-  $('statBox').innerHTML=[[ps.length,'peer-reviewed papers'],[ps.filter(lead).length,'as first or co-first author'],[ps.filter(corr).length,'as corresponding author'],[co.size,'co-authors'],[(D.review||[]).length,'journals reviewed for']].map(([n,l])=>`<div><b data-n="${n}">${n}</b><span>${esc(l)}</span></div>`).join('');
+  $('statBox').innerHTML=[[ps.length,'peer-reviewed papers'],[ps.filter(lead).length,'as first or co-first author'],[ps.filter(corr).length,'as corresponding author'],[(D.review||[]).length,'journals reviewed for']].map(([n,l])=>`<div><b data-n="${n}">${n}</b><span>${esc(l)}</span></div>`).join('');
   $('mq').innerHTML=[...js,...js].map(j=>`<span>${esc(j)}</span>`).join('');
   $('bio').innerHTML=String(P.bio||'').split(/\n\s*\n/).map(t=>`<p>${esc(t)}</p>`).join('');
   $('skills').innerHTML=(D.skills||[]).map(s=>`<div><dt>${esc(s.group)}</dt><dd>${esc(s.items)}</dd></div>`).join('')+((D.interests||[]).length?`<div><dt>Interests</dt><dd>${esc(D.interests.join(', '))}</dd></div>`:'');
