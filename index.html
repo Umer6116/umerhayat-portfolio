@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Umer Hayat — Forest Sciences</title>
+<meta name="claude:search" content="A dark, glassy, animated academic portfolio for a forest scientist. A live raster-map animation sits behind a cut-out portrait; below are impact charts with a draggable co-author network, journal-style paper previews that open abstracts and journal links, a career timeline with photos, awards, talks, peer review, a photo gallery with a full-screen viewer, and contact. A built-in editor updates all content. Similar to a researcher homepage or modern personal portfolio site.">
+<meta name="description" content="Umer Hayat, postdoctoral fellow in forest sciences: forest pest risk, species distribution modelling and forest carbon.">
+<meta name="theme-color" content="#050605">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, alive, precise — a researcher's site that behaves like a running model, with a human behind it.
+   IDEA: a species-suitability raster (green → yellow → red) breathing behind frosted glass; real photos give it warmth.
+   PICTURE: live raster hero + cut-out portrait breaking out of a turning ramp ring; papers as real title pages; a co-author constellation.
+   COLOUR & TYPE: black ground, white ink, yellow / green / red as the map ramp; glass panels over a slow aurora. Sora display, DM Sans text.
+   LAYOUT: glass nav → hero → stats → research → impact → paper wall → career → recognition → moments → contact. */
+:root{color-scheme:dark;--bg:#050605;--ink:#f5f6f2;--mute:#a3aba3;--dim:#6d756e;--y:#ffd60a;--g:#2ee66b;--r:#ff4d4d;--glass:rgba(255,255,255,.05);--glass2:rgba(255,255,255,.09);--edge:rgba(255,255,255,.12);--blur:blur(20px) saturate(150%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:Sora,system-ui,sans-serif;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.02em}
+a{color:inherit}::selection{background:var(--y);color:#000}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(64px,9vw,128px) 0;position:relative}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid var(--edge);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-radius:22px;position:relative;isolation:isolate;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px -30px rgba(0,0,0,.8)}
+.glass.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,214,10,.12),transparent 60%);opacity:0;transition:opacity .3s}
+.glass.spot:hover::before{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px Sora,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);backdrop-filter:var(--blur);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,box-shadow .2s}
+.btn:hover{border-color:rgba(255,255,255,.3)}
+.btn.y{background:var(--y);color:#000;border-color:var(--y)}.btn.y:hover{box-shadow:0 10px 40px -10px var(--y)}
+.btn svg{width:18px;height:18px;flex:none}
+.lede{color:var(--mute);font-size:18px;max-width:60ch;margin:14px 0 0}
+.kick{font:600 14px Sora,sans-serif;color:var(--y);margin:0 0 12px;display:flex;align-items:center;gap:10px}.kick::before{content:"";width:28px;height:2px;background:linear-gradient(90deg,var(--g),var(--y))}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.aur{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aur i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.13;animation:drift 34s ease-in-out infinite alternate}
+.aur i:nth-child(1){background:var(--g);left:-12vmax;top:30vh}.aur i:nth-child(2){background:var(--y);right:-14vmax;top:90vh;animation-duration:42s;opacity:.08}.aur i:nth-child(3){background:var(--r);left:30vw;top:160vh;animation-duration:50s;opacity:.08}
+@keyframes drift{to{transform:translate(12vmax,-18vh) scale(1.2)}}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);pointer-events:none;z-index:120;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s,opacity .3s;opacity:0}
+#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(255,214,10,.12);border-color:var(--y)}
+@media (pointer:coarse){#cur{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}#cur{display:none}}
+</style>
+</head>
+<body>
+<div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="cur" aria-hidden="true"></div>
+
+<style>
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:60;background:linear-gradient(90deg,var(--g),var(--y),var(--r))}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;width:min(1140px,calc(100% - 24px));display:flex;align-items:center;gap:8px;padding:8px 8px 8px 10px;border-radius:999px}
+.nav .brand{font:700 16px Sora,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.nav .brand .av{width:36px;height:36px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--g),var(--y));flex:none;display:grid;place-items:center;font:800 13px Sora,sans-serif;color:#000}
+.nav .brand .av img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;transform:scale(1.25) translateY(6%)}
+.nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav .links a{flex:none;font:500 14px Sora,sans-serif;text-decoration:none;color:var(--mute);padding:10px 13px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
+.nav .links a:hover{color:var(--ink)}.nav .links a.on{color:#000;background:var(--ink)}
+@media(max-width:820px){.nav .brand span{display:none}.nav .links a{padding:10px 9px;font-size:13px}}
+</style>
+<div id="prog"></div>
+<nav class="nav glass" aria-label="Sections"><a class="brand" href="#top"><span class="av" id="navAv"></span><span id="navName">Umer Hayat</span></a><div class="links"><a href="#research">Research</a><a href="#impact">Impact</a><a href="#papers">Papers</a><a href="#career">Career</a><a href="#recognition">Recognition</a><a href="#moments">Moments</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;position:relative;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 80% at 72% 45%,transparent 0,rgba(5,6,5,.35) 45%,var(--bg) 100%),linear-gradient(90deg,rgba(5,6,5,.92) 0,rgba(5,6,5,.55) 45%,rgba(5,6,5,.15) 100%),linear-gradient(transparent 70%,var(--bg));pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center;width:100%}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font:500 14px Sora,sans-serif}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--g);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,230,107,.7)}70%{box-shadow:0 0 0 10px rgba(46,230,107,0)}100%{box-shadow:0 0 0 0 rgba(46,230,107,0)}}
+.hero h1{font-size:clamp(52px,9vw,116px);line-height:.95;font-weight:800;letter-spacing:-.045em;margin:22px 0 14px}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(.4em) rotate(4deg);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.hero .title{font:600 clamp(16px,1.9vw,20px) Sora,sans-serif;color:var(--y);margin:0}
+.type{font:500 clamp(20px,2.5vw,28px)/1.3 Sora,sans-serif;margin:18px 0 6px;min-height:2.6em}
+.type b{font-weight:700;background:linear-gradient(90deg,var(--g),var(--y));-webkit-background-clip:text;background-clip:text;color:transparent}
+.type .car{display:inline-block;width:3px;height:1em;background:var(--y);vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .aff{color:var(--mute);margin:0 0 28px;font-size:16px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.social a{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;transition:transform .2s,border-color .2s,color .2s}
+.social a:hover{transform:translateY(-3px);border-color:var(--y);color:var(--y)}.social svg{width:20px;height:20px}
+.portrait{position:relative;justify-self:center;width:min(100%,430px);aspect-ratio:1;container-type:inline-size;transition:transform .4s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from var(--a,0deg),var(--g),var(--y),var(--r),transparent 62%,var(--g));animation:spin 8s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));filter:drop-shadow(0 0 18px rgba(255,214,10,.35))}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes spin{to{--a:360deg}}
+.disc{position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#2a5a3a,#0b1a10 70%);border:1px solid var(--edge);overflow:hidden;display:grid;place-items:center;box-shadow:inset 0 -40px 80px rgba(0,0,0,.5)}
+.disc::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 110%,rgba(255,214,10,.25),transparent 55%)}
+.disc img{width:100%;height:100%;object-fit:cover}
+.mono{font:800 clamp(72px,12vw,120px) Sora,sans-serif;letter-spacing:-.06em;background:linear-gradient(135deg,var(--g),var(--y) 60%,var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cut{position:absolute;left:16px;right:16px;bottom:16px;top:-14%;pointer-events:none;-webkit-mask:radial-gradient(circle calc(50cqw - 16px) at 50% calc(100% - 50cqw + 16px),#000 99.4%,transparent 100%),linear-gradient(#000 calc(100% - 50cqw + 16px),transparent 0);mask:radial-gradient(circle calc(50cqw - 16px) at 50% calc(100% - 50cqw + 16px),#000 99.4%,transparent 100%),linear-gradient(#000 calc(100% - 50cqw + 16px),transparent 0)}
+.cut img{position:absolute;left:50%;bottom:0;width:104%;transform:translateX(-50%);filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+.badge{position:absolute;z-index:3;padding:10px 16px;border-radius:16px;font:600 14px/1.25 Sora,sans-serif;white-space:nowrap;animation:float 6s ease-in-out infinite}
+.badge small{display:block;font:500 12px DM Sans,sans-serif;color:var(--mute)}
+.badge b{font-size:22px;color:var(--y)}
+.b1{top:8%;left:-10%}.b2{bottom:12%;left:-14%;animation-delay:-2s}.b3{top:52%;right:-12%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-12px)}}
+.legend{position:absolute;z-index:2;right:max(4vw,16px);bottom:22px;display:flex;align-items:center;gap:10px;font:500 12px DM Sans,sans-serif;color:var(--mute);padding:8px 14px;border-radius:999px}
+.legend i{display:block;width:90px;height:6px;border-radius:3px;background:linear-gradient(90deg,#0f3d22,var(--g),var(--y),var(--r))}
+.scrollcue{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);width:26px;height:42px;border:2px solid var(--edge);border-radius:14px}
+.scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--y);animation:cue 1.8s infinite}
+@keyframes cue{60%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.portrait{width:min(76vw,340px);order:-1;margin-top:34px}.b1{left:-6%;top:4%}.b2{display:none}.b3{top:auto;bottom:4%;right:-6%}.legend,.scrollcue{display:none}.hero{padding-top:96px}}
+</style>
+<header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="status glass" id="status"><i></i><span></span></div>
+      <h1 id="hName" aria-label="Umer Hayat"></h1>
+      <p class="title" id="hTitle"></p>
+      <p class="type" aria-live="polite">Modelling <b id="typeT"></b><span class="car"></span></p>
+      <p class="aff" id="hAff"></p>
+      <div class="ctas" id="hCtas"></div>
+      <div class="social" id="social"></div>
+    </div>
+    <div class="portrait" id="portrait">
+      <div class="ring"></div>
+      <div class="disc" id="disc"></div>
+      <div class="cut" id="cut" hidden></div>
+      <div class="badge glass b1" id="b1"></div>
+      <div class="badge glass b2" id="b2"></div>
+      <div class="badge glass b3" id="b3"></div>
+    </div>
+  </div>
+  <div class="legend glass">Live suitability field, simulated <i></i> low → high</div>
+  <a class="scrollcue" href="#stats" aria-label="Scroll down"></a>
+</header>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px}
+.stats div{padding:24px 22px;border-right:1px solid var(--edge)}.stats div:last-child{border:0}
+.stats b{display:block;font:800 clamp(34px,4.4vw,52px)/1 Sora,sans-serif;letter-spacing:-.03em}
+.stats div:nth-child(1) b{color:var(--y)}.stats div:nth-child(2) b{color:var(--g)}.stats div:nth-child(3) b{color:var(--r)}
+.stats span{color:var(--mute);font-size:15px}
+.marquee{margin-top:28px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee div{display:flex;gap:48px;width:max-content;animation:mq 50s linear infinite}
+.marquee span{font:600 18px Sora,sans-serif;color:var(--dim);white-space:nowrap}.marquee span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:16px;vertical-align:middle}
+.marquee:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-right:0;border-bottom:1px solid var(--edge)}.stats div:last-child{grid-column:1/-1;border:0}}
+</style>
+<section id="stats" style="padding:0 0 20px"><div class="wrap">
+  <div class="stats glass rv" id="statBox"></div>
+  <div class="marquee rv" aria-label="Journals published in"><div id="mq"></div></div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:start;margin-bottom:56px}
+.about .bio p{margin:0 0 1em;color:#d6dbd5;max-width:64ch}
+.skills{padding:8px 22px}
+.skills div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--edge);font-size:15px}.skills div:last-child{border:0}
+.skills dt{font:600 14px Sora,sans-serif;color:var(--y)}.skills dd{margin:0;color:#d6dbd5}
+.langs{display:flex;flex-wrap:wrap;gap:8px}.langs span{font-size:14px;padding:4px 11px;border-radius:999px;border:1px solid var(--edge)}.langs em{font-style:normal;color:var(--dim)}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.theme{padding:28px 24px 24px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:transform .3s,border-color .3s}
+.theme:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.28)}
+.theme .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:22px}
+.theme .ic svg{width:24px;height:24px}
+.theme h3{font-size:20px;margin-bottom:8px}.theme p{color:var(--mute);font-size:15px;margin:0 0 20px}
+.theme .n{font:600 14px Sora,sans-serif;display:flex;justify-content:space-between;align-items:center}
+.theme .n b{font-size:28px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="research"><div class="wrap">
+  <div class="about">
+    <div class="rv"><p class="kick">Research</p><h2>Mapping where forest threats are heading</h2><div class="bio" id="bio" style="margin-top:22px"></div></div>
+    <dl class="skills glass rv" id="skills"></dl>
+  </div>
+  <div class="themes" id="themeGrid"></div>
+</div></section>
+
+<style>
+.imp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;margin-top:36px;align-items:start}
+.panel{padding:26px}
+.panel h3{font-size:19px;margin-bottom:4px}.panel .sub{color:var(--mute);font-size:14px;margin:0 0 18px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:300px;padding-top:24px}
+.bars .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bars .stk{width:100%;max-width:46px;display:flex;flex-direction:column-reverse;border-radius:10px 10px 4px 4px;overflow:hidden;transform-origin:bottom;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.bars.in .stk{transform:none}
+.bars .stk i{display:block;width:100%}
+.bars .n{font:700 14px Sora,sans-serif}.bars .yl{font:500 12px Sora,sans-serif;color:var(--dim)}
+.key{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:13px;color:var(--mute)}.key span{display:flex;align-items:center;gap:6px}.key i{width:10px;height:10px;border-radius:3px}
+.net{position:relative;height:340px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(46,230,107,.08),transparent 70%)}
+.net canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.top{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.top span{font:500 13px Sora,sans-serif;padding:5px 11px;border-radius:999px;border:1px solid var(--edge)}.top b{color:var(--y);margin-left:4px}
+.net .tip{position:absolute;pointer-events:none;padding:8px 12px;border-radius:12px;font:600 13px Sora,sans-serif;white-space:nowrap;background:rgba(10,14,11,.85);border:1px solid var(--edge);opacity:0;transition:opacity .15s;transform:translate(-50%,-130%)}
+.net .tip small{display:block;color:var(--mute);font:500 12px DM Sans,sans-serif}
+@media(max-width:900px){.imp{grid-template-columns:1fr}}
+</style>
+<section class="band" id="impact" style="padding-top:20px"><div class="wrap">
+  <div class="rv"><p class="kick">Impact</p><h2>Output and collaboration, at a glance</h2></div>
+  <div class="imp">
+    <div class="panel glass rv"><h3>Papers per year</h3><p class="sub">By authorship role</p><div class="bars" id="bars"></div><div class="key"><span><i style="background:var(--y)"></i>First / co-first author</span><span><i style="background:var(--g)"></i>Corresponding author</span><span><i style="background:rgba(255,255,255,.35)"></i>Co-author</span></div></div>
+    <div class="panel glass rv"><h3 id="netH">Co-author network</h3><p class="sub">Each dot is a collaborator; bigger and brighter means more papers together. Hover for names, drag to rearrange.</p><div class="net" id="net"><canvas id="netC"></canvas><div class="tip" id="netTip"></div></div><div class="top" id="topCo"></div></div>
+  </div>
+</div></section>
+
+<style>
+.ph{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px;margin-bottom:32px;border-radius:26px;position:sticky;top:84px;z-index:20}
+.tools input{flex:1 1 220px;min-height:44px;font:16px DM Sans,sans-serif;padding:0 18px;border-radius:999px;border:1px solid var(--edge);background:rgba(0,0,0,.35);color:var(--ink)}
+.tools input::placeholder{color:var(--dim)}
+.filt{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.filt button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:none;color:var(--mute);font:500 14px Sora,sans-serif;cursor:pointer;transition:all .2s}
+.filt button:hover{color:var(--ink)}.filt button[aria-pressed=true]{background:var(--y);color:#000;border-color:var(--y)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:30px 24px;perspective:1200px}
+.card{display:flex;flex-direction:column;gap:12px;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
+.card .tp{transition:transform .25s ease-out,box-shadow .3s;transform-style:preserve-3d;will-change:transform}
+.card:hover .tp,.card:focus-visible .tp{box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,214,10,.5)}
+.card .cap{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:10px}
+.card .cap b{color:var(--ink);font:600 14px Sora,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.card .cap span{white-space:nowrap}
+.card .hov{position:absolute;inset:auto 12px 12px 12px;display:flex;gap:8px;opacity:0;transform:translateY(8px);transition:all .25s}
+.card:hover .hov,.card:focus-visible .hov{opacity:1;transform:none}
+.hov span{flex:1;text-align:center;padding:10px 0;border-radius:12px;font:600 13px Sora,sans-serif;background:rgba(5,6,5,.75);backdrop-filter:blur(10px);color:#fff}
+.hov span.go{background:var(--y);color:#000}
+.rib{position:absolute;z-index:3;top:12px;right:-6px;background:var(--r);color:#fff;font:700 11px Sora,sans-serif;padding:6px 10px 6px 12px;border-radius:6px 0 0 6px;box-shadow:0 6px 20px -4px var(--r)}
+.rib::after{content:"";position:absolute;right:0;bottom:-6px;border:3px solid #8a1f1f;border-right-color:transparent;border-bottom-color:transparent}
+.role{color:var(--y);font-weight:600}.star{font-style:normal;color:var(--y);font-weight:600}
+.empty{grid-column:1/-1;color:var(--mute);padding:40px;text-align:center}
+.tp{position:relative;aspect-ratio:3/4;background:#fbfbf8;color:#1a1a1a;border-radius:6px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.9);font-family:"Source Serif 4",Georgia,serif;container-type:inline-size}
+.tp img.cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.tp .hd{display:flex;justify-content:space-between;align-items:center;padding:5cqw 7cqw 3.5cqw;border-bottom:.5cqw solid var(--c);font:700 4.4cqw Sora,sans-serif;color:#111}
+.tp .hd em{font:500 3.4cqw DM Sans,sans-serif;font-style:normal;color:#666}
+.tp .bd{padding:5cqw 7cqw}
+.tp .kind{display:inline-block;font:600 3.2cqw DM Sans,sans-serif;color:#fff;background:var(--c);padding:.6cqw 2.4cqw;border-radius:1cqw;margin-bottom:3.5cqw}
+.tp h4{font:700 6.2cqw/1.18 "Source Serif 4",Georgia,serif;color:#111;margin:0 0 3.5cqw;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.tp .au{font:500 3.4cqw/1.35 DM Sans,sans-serif;color:#444;margin-bottom:4cqw;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tp .au b{color:#111}
+.tp .ab{font:400 2.9cqw/1.45 "Source Serif 4",serif;color:#555;text-align:justify;hyphens:auto;max-height:40cqw;overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.tp .ab strong{font:700 3cqw DM Sans,sans-serif;color:#111;display:block;margin-bottom:1cqw}
+.tp .lines i{display:block;height:1.6cqw;background:#e6e6e0;border-radius:1cqw;margin-bottom:2.2cqw}
+.tp .ft{position:absolute;left:0;right:0;bottom:0;padding:3cqw 7cqw;border-top:1px solid #e6e6e0;font:500 2.9cqw DM Sans,sans-serif;color:#777;display:flex;justify-content:space-between;background:#fbfbf8}
+.tp .ft span:last-child{color:var(--c);font-weight:700}
+</style>
+<section class="band" id="papers" style="padding-top:20px"><div class="wrap">
+  <div class="ph rv"><div><p class="kick">Publications</p><h2 id="pubHead">Peer-reviewed papers</h2><p class="lede">Hover a paper to tilt it, open it for the abstract and citation, or jump straight to the journal.</p></div></div>
+  <div class="tools glass"><input id="q" type="search" placeholder="Search titles, journals, co-authors" aria-label="Search publications"><div class="filt" id="filt"></div></div>
+  <div class="wall" id="wall"></div>
+</div></section>
+
+<style>
+.tlg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);margin-top:44px}
+.tlg h3{font-size:22px;margin-bottom:22px;display:flex;align-items:center;gap:12px}.tlg h3 i{width:12px;height:12px;border-radius:50%}
+.tl{position:relative;list-style:none;margin:0;padding:0 0 0 30px}
+.tl::before,.tl::after{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--edge)}
+.tl::after{background:linear-gradient(var(--g),var(--y),var(--r));transform-origin:top;transform:scaleY(var(--p,0))}
+.tl li{position:relative;margin-bottom:16px;padding:20px 22px}
+.tl li::before{content:"";position:absolute;left:-31px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--y);z-index:1}
+.tl .when{font:600 13px Sora,sans-serif;color:var(--y)}
+.tl strong{display:block;font:600 18px Sora,sans-serif;margin:4px 0 2px}
+.tl .org{color:var(--g);font-size:15px}.tl p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid var(--edge);color:#d6dbd5;background:rgba(255,255,255,.03)}
+.photo{position:relative;margin:0 0 22px;border-radius:22px;overflow:hidden;cursor:zoom-in;aspect-ratio:16/11;border:1px solid var(--edge)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.photo:hover img{transform:scale(1.05)}
+.photo figcaption{position:absolute;inset:auto 0 0 0;padding:40px 20px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8));font:600 15px Sora,sans-serif}
+.photo figcaption small{display:block;font:500 13px DM Sans,sans-serif;color:#cfd6cf}
+@media(max-width:860px){.tlg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="career"><div class="wrap">
+  <div class="rv"><p class="kick">Career</p><h2>From the nursery plots of Sargodha to the Chinese Academy of Sciences</h2></div>
+  <div class="tlg"><div><h3><i style="background:var(--g)"></i>Experience</h3><ul class="tl" id="exp"></ul></div><div><div id="eduPhoto"></div><h3><i style="background:var(--y)"></i>Education</h3><ul class="tl" id="edu"></ul></div></div>
+</div></section>
+
+<style>
+.rec{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;margin-top:40px;align-items:start}
+.rec .photo{aspect-ratio:4/5;margin:0}#awPhoto{position:sticky;top:100px}
+.aw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.aw article{padding:20px 20px}
+.aw svg{width:28px;height:28px;margin-bottom:12px}
+.aw .yr{font:700 13px Sora,sans-serif;color:var(--y)}.aw h4{font-size:16px;margin:4px 0 4px;line-height:1.3}.aw p{margin:0;color:var(--mute);font-size:14px}
+.talk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;margin-top:24px;align-items:start}
+.talk .photo{aspect-ratio:4/5;margin:0}
+.tk{list-style:none;margin:0;padding:6px 22px}
+.tk li{padding:16px 0;border-bottom:1px solid var(--edge);display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:14px}.tk li:last-child{border:0}
+.tk .d{font:600 13px Sora,sans-serif;color:var(--y);white-space:nowrap;padding-top:2px}.tk strong{font:600 16px Sora,sans-serif;display:block}.tk span{color:var(--mute);font-size:14px}
+.svc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:24px;margin-top:24px}
+.svc .panel h3{margin-bottom:14px}
+.jr{display:flex;flex-wrap:wrap;gap:8px}.jr span{font:500 14px Sora,sans-serif;padding:8px 14px;border-radius:999px;background:rgba(46,230,107,.08);border:1px solid rgba(46,230,107,.25)}
+.svc .panel>div+h3{margin-top:22px}
+@media(max-width:900px){.rec,.talk,.svc{grid-template-columns:1fr}.talk .photo{order:-1}.aw{grid-template-columns:1fr}.rec .photo,.talk .photo{aspect-ratio:4/3}}
+</style>
+<section class="band" id="recognition" style="padding-top:0"><div class="wrap">
+  <div class="rv"><p class="kick">Recognition</p><h2>Awards, talks and service to the field</h2></div>
+  <div class="rec"><div id="awPhoto" class="rv"></div><div class="aw" id="aw"></div></div>
+  <div class="talk"><div class="panel glass rv" style="padding:22px 4px 8px"><h3 style="padding:0 22px">Talks and conferences</h3><ul class="tk" id="talks"></ul></div><div id="tkPhoto" class="rv"></div></div>
+  <div class="svc"><div class="panel glass rv"><h3 id="revH">Peer reviewer for</h3><div class="jr" id="rev"></div></div><div class="panel glass rv"><h3>Memberships</h3><div id="mem"></div><h3>Languages</h3><div class="langs" id="langs"></div></div></div>
+</div></section>
+
+<style>
+.gal{columns:3 280px;column-gap:18px;margin-top:40px}
+.gal .photo{break-inside:avoid;aspect-ratio:auto;margin:0 0 18px;display:block}
+.gal .photo img{height:auto;display:block}
+.beyond{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:8px}
+.sp{list-style:none;margin:0;padding:0}.sp li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--edge);font-size:15px}.sp li:last-child{border:0}.sp b{font:600 15px Sora,sans-serif}.sp span{color:var(--y);font:600 13px Sora,sans-serif;white-space:nowrap}
+.hob{display:flex;flex-wrap:wrap;gap:8px}.hob span{padding:9px 15px;border-radius:999px;font:500 14px Sora,sans-serif;border:1px solid var(--edge);background:rgba(255,255,255,.04);transition:all .2s}.hob span:hover{border-color:var(--y);color:var(--y);transform:translateY(-2px)}
+@media(max-width:860px){.beyond{grid-template-columns:1fr}}
+</style>
+<section class="band" id="moments" style="padding-top:0"><div class="wrap">
+  <div class="rv"><p class="kick">Moments</p><h2>Beyond the lab</h2><p class="lede">Away from the models and field plots, mostly on the football pitch. Click any photo on the page to view it full size.</p></div>
+  <div class="gal" id="gal"></div>
+  <div class="beyond"><div class="panel glass rv"><h3 style="margin-bottom:10px">Sport</h3><ul class="sp" id="sport"></ul></div><div class="panel glass rv"><h3 style="margin-bottom:14px">Interests outside research</h3><div class="hob" id="hob"></div></div></div>
+</div></section>
+
+<style>
+.contact{padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;overflow:hidden}
+.contact::after{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(46,230,107,.22),transparent 65%);z-index:-1}
+.contact h2{font-size:clamp(36px,5.5vw,68px);letter-spacing:-.035em}
+.cl{display:flex;flex-direction:column;gap:10px}
+.cl a,.cl div{display:flex;align-items:center;gap:14px;padding:13px 18px;border-radius:16px;text-decoration:none;background:rgba(0,0,0,.3);border:1px solid var(--edge);transition:border-color .2s,transform .2s;overflow-wrap:anywhere}
+.cl a:hover{border-color:var(--y);transform:translateX(4px)}
+.cl svg{width:20px;height:20px;flex:none;color:var(--y)}
+.cl small{display:block;color:var(--dim);font-size:12px}
+footer{padding:34px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer button{background:none;border:0;color:var(--mute);font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contact"><div class="wrap"><div class="contact glass rv">
+  <div><p class="kick">Contact</p><h2>Let’s work on what’s next.</h2><p class="lede">Collaboration on pest risk analysis, species distribution modelling, forest carbon or thesis supervision — get in touch.</p><div class="ctas" style="margin-top:28px" id="cCtas"></div></div>
+  <div class="cl" id="cl"></div>
+</div></div></section>
+<footer><div class="wrap"><span id="foot"></span><span><span id="draftNote"></span> <button id="openEd" type="button">Edit site</button></span></div></footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .25s}
+.modal.open{opacity:1}.modal[hidden]{display:none}
+.mbox{width:min(1040px,100%);max-height:calc(100svh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;padding:28px;background:rgba(18,22,19,.72);transform:translateY(24px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.modal.open .mbox{transform:none}
+.mbox .tp{position:sticky;top:0}
+.mx{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);font-size:22px;cursor:pointer;z-index:2}
+.mi .jrn{font:600 14px Sora,sans-serif;color:var(--y)}
+.mi h3{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:8px 44px 14px 0}
+.mi .au{color:var(--mute);font-size:15px;margin-bottom:18px}.mi .au b{color:var(--ink)}
+.mi .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}.mi .tags span{font:500 12px Sora,sans-serif;padding:5px 11px;border-radius:999px;border:1px solid var(--edge);color:var(--g)}.mi .tags span.r{color:var(--y);border-color:rgba(255,214,10,.4)}.mi .tags span.a{color:#fff;background:var(--r);border-color:var(--r)}
+.mi h4{font-size:15px;margin:0 0 8px}
+.mi .abs{color:#d0d6cf;font-size:15.5px;line-height:1.65;margin:0 0 24px}
+.mi .row{display:flex;flex-wrap:wrap;gap:10px}
+.mi .msg{min-height:1.4em;color:var(--g);font-size:14px;margin-top:10px}
+#lb{position:fixed;inset:0;z-index:75;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);display:grid;grid-template-rows:1fr auto;place-items:center;padding:20px;opacity:0;transition:opacity .25s}
+#lb.open{opacity:1}#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:calc(100svh - 130px);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#lb .lc{text-align:center;padding-top:14px;font:600 16px Sora,sans-serif}#lb .lc small{display:block;color:var(--mute);font:500 14px DM Sans,sans-serif}
+#lb .nv{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid var(--edge);background:var(--glass2);color:#fff;font-size:24px;cursor:pointer}
+#lb .pv{left:16px}#lb .nx{right:16px}#lb .mx{top:16px;right:16px}
+@media(max-width:760px){.mbox{grid-template-columns:1fr;padding:20px}.mbox .tp{position:relative;width:min(70%,260px);margin:0 auto}#lb .nv{top:auto;bottom:20px;transform:none}}
+</style>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox glass" id="mbox"></div></div>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="mx" type="button" id="lbX" aria-label="Close">×</button><button class="nv pv" type="button" id="lbP" aria-label="Previous photo">‹</button><img id="lbI" alt=""><div class="lc" id="lbC"></div><button class="nv nx" type="button" id="lbN" aria-label="Next photo">›</button></div>
+
+<style>
+#ed{position:fixed;inset:0 0 0 auto;width:min(560px,100%);z-index:80;background:rgba(14,18,15,.88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-left:1px solid var(--edge);display:flex;flex-direction:column;font:15px/1.45 "DM Sans",sans-serif;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#ed.open{transform:none}#ed[hidden]{display:none}
+#ed header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--edge)}#ed header b{margin-right:auto;font:700 17px Sora,sans-serif}
+#ed .tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--edge);scrollbar-width:none}
+#ed .tabs button{flex:none;min-height:38px;padding:0 12px;border-radius:999px;border:0;background:none;color:var(--mute);font:600 13px Sora,sans-serif;cursor:pointer}
+#ed .tabs button[aria-selected=true]{background:var(--y);color:#000}
+#ed .body{flex:1;overflow:auto;padding:16px}
+#ed label{display:block;font-weight:600;font-size:13px;color:var(--mute);margin:12px 0 5px}
+#ed input,#ed textarea{width:100%;font:16px "DM Sans",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--edge);background:rgba(0,0,0,.35);color:var(--ink)}
+#ed input[type=file]{padding:8px;font-size:14px}
+#ed textarea{min-height:96px;resize:vertical}
+#ed details{border:1px solid var(--edge);border-radius:14px;margin-bottom:10px;background:rgba(255,255,255,.03)}
+#ed summary{padding:13px 14px;cursor:pointer;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ed details>div{padding:0 14px 14px}
+#ed .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#ed .sm{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);background:none;color:var(--ink);font:600 13px Sora,sans-serif;cursor:pointer;text-decoration:none}
+#ed .sm.danger{color:var(--r)}#ed .sm.go{background:var(--y);color:#000;border-color:var(--y)}
+#ed .note{font-size:13px;color:var(--dim);margin:6px 0 12px}
+#ed .doi{display:flex;gap:8px;margin-bottom:8px;padding:12px;border-radius:14px;background:rgba(46,230,107,.08);border:1px solid rgba(46,230,107,.25)}#ed .doi input{flex:1}
+#ed .thumb{width:84px;height:84px;border-radius:12px;object-fit:cover;display:block;margin-top:8px;border:2px solid var(--y)}
+#ed>footer{border-top:1px solid var(--edge);padding:12px 16px}
+#ed .msg{min-height:1.4em;font-size:13px;color:var(--g);margin-top:6px}
+#ed pre{white-space:pre-wrap;font-size:12px;max-height:200px;overflow:auto;background:rgba(0,0,0,.4);border:1px solid var(--edge);border-radius:10px;padding:10px}
+#ed code{color:var(--y)}
+</style>
+<aside id="ed" aria-label="Site editor" hidden>
+  <header><b>Edit your site</b><button class="sm" id="closeEd" type="button">Close</button></header>
+  <div class="tabs" id="edTabs" role="tablist"></div>
+  <div class="body" id="edBody"></div>
+  <footer><div class="row" style="margin:0"><button class="sm go" id="dl" type="button">Download data.js</button><button class="sm" id="cp" type="button">Copy data.js</button><button class="sm danger" id="rs" type="button">Discard my edits</button></div><div class="msg" id="edMsg" role="status"></div></footer>
+</aside>
+
+<script src="data.js"></script>
+<script>
+{
+const KEY='portfolio-draft-v1';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const base=JSON.parse(JSON.stringify(window.PORTFOLIO||{}));
+let D=base,hasDraft=false;
+try{const s=localStorage.getItem(KEY);if(s){D=JSON.parse(s);hasDraft=true}}catch(e){}
+D.profile??={};
+let tag='All',query='';
+const C={green:'var(--g)',yellow:'var(--y)',red:'var(--r)',white:'var(--ink)'};
+const I={
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+ link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+ rg:'<svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="11" fill="currentColor">RG</text></svg>',
+ orcid:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="9.5" fill="currentColor">iD</text></svg>',
+ cap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg>',
+ ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+ cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg>',
+ bug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="14" rx="5" ry="6.5"/><path d="M12 7.5V21M9 4l1.5 3.5M15 4l-1.5 3.5M7 12H3M7 16l-3.5 2M17 12h4M17 16l3.5 2"/></svg>',
+ map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>',
+ tree:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-6M12 2 5 12h4l-3 4h12l-3-4h4z"/></svg>',
+ land:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20l5-9 4 6 3-4 4 7"/><circle cx="17" cy="6" r="2"/></svg>'
+};
+const linkIcon=u=>/researchgate/i.test(u)?I.rg:/orcid/i.test(u)?I.orcid:/scholar\.google/i.test(u)?I.cap:/youtu/i.test(u)?I.play:/instagram/i.test(u)?I.cam:I.link;
+const list=s=>String(s||'').split(/[;\n]/).map(x=>x.trim()).filter(Boolean);
+const tags=p=>String(p.tags||'').split(',').map(t=>t.trim()).filter(Boolean);
+const doiUrl=p=>p.doi?'https://doi.org/'+String(p.doi).replace(/^https?:\/\/(dx\.)?doi\.org\//,''):'';
+const webUrl=p=>p.url||doiUrl(p);
+const isMe=n=>(D.highlightNames||[]).some(h=>h&&n.trim()===h);
+const hl=a=>{let s=esc(a);(D.highlightNames||[]).forEach(n=>{if(n)s=s.split(esc(n)).join('<b>'+esc(n)+'</b>')});return s};
+const pubs=()=>(D.publications||[]).map((p,i)=>({...p,_i:i})).sort((a,b)=>(b.year||0)-(a.year||0)||(b.featured?1:0)-(a.featured?1:0));
+const isFirst=p=>isMe(String(p.authors||'').split(',')[0]);
+const lead=p=>isFirst(p)||/co-first/i.test(p.role||'');
+const corr=p=>/corresponding/i.test(p.role||'');
+const roleTxt=p=>isFirst(p)?'First author':(p.role||'Co-author');
+const jcol=j=>['var(--g)','#111','var(--r)','#c9a800'][[...String(j)].reduce((h,c)=>h*31+c.charCodeAt(0)>>>0,7)%4];
+const cite=p=>`${p.authors} (${p.year}). ${p.title}. ${p.journal}${p.volume?', '+p.volume:''}${p.issue?'('+p.issue+')':''}${p.pages?', '+p.pages:''}.${doiUrl(p)?' '+doiUrl(p):''}`;
+const bib=p=>{const k=(String(p.authors).split(',')[0].trim().split(' ').pop()||'paper').toLowerCase()+p.year;return `@article{${k},\n  title={${p.title}},\n  author={${String(p.authors).split(',').map(s=>s.trim()).join(' and ')}},\n  journal={${p.journal}},\n  year={${p.year}}${p.volume?`,\n  volume={${p.volume}}`:''}${p.issue?`,\n  number={${p.issue}}`:''}${p.pages?`,\n  pages={${p.pages}}`:''}${p.doi?`,\n  doi={${p.doi}}`:''}\n}`};
+const coauthors=()=>{const m=new Map(),pairs=new Map();(D.publications||[]).forEach(p=>{const o=String(p.authors||'').split(',').map(s=>s.trim()).filter(n=>n&&!isMe(n));o.forEach(n=>m.set(n,(m.get(n)||0)+1));for(let i=0;i<o.length;i++)for(let j=i+1;j<o.length;j++){const k=[o[i],o[j]].sort().join('|');pairs.set(k,(pairs.get(k)||0)+1)}});return {m,pairs}};
+
+function titlePage(p){
+  const c=jcol(p.journal);
+  if(p.cover)return `<div class="tp" style="--c:${c}"><img class="cov" src="${esc(p.cover)}" alt="First page of ${esc(p.title)}"></div>`;
+  const ab=p.abstract?`<div class="ab"><strong>Abstract</strong>${esc(p.abstract.slice(0,700))}</div>`:`<div class="lines">${'<i></i>'.repeat(6)}<i style="width:60%"></i></div>`;
+  return `<div class="tp" style="--c:${c}"><div class="hd"><span>${esc(p.journal)}</span><em>${esc(p.year)}</em></div><div class="bd"><span class="kind">${/review/i.test(p.tags+p.title)?'Review':'Article'}</span><h4>${esc(p.title)}</h4><div class="au">${hl(p.authors)}</div>${ab}</div><div class="ft"><span>${p.volume?'Vol. '+esc(p.volume):''}${p.issue?' ('+esc(p.issue)+')':''}${p.pages?' · '+esc(p.pages):''}</span><span>${p.doi?'DOI':''}</span></div></div>`;
+}
+const gal=()=>(D.gallery||[]).filter(g=>g.src);
+const photoFig=(g,cls='')=>g?`<figure class="photo ${cls}" data-g="${esc(g.src)}"><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy" style="object-position:${esc(g.focus||'50% 30%')}"><figcaption>${esc(g.caption)}<small>${esc([g.place,g.year].filter(Boolean).join(' · '))}</small></figcaption></figure>`:'';
+const textBlock=t=>{const ls=String(t||'').split('\n').map(s=>s.replace(/^\s*\d+\s*[-.)]\s*/,'').trim()).filter(Boolean);return ls.length>1?`<ul class="chips">${ls.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:(ls[0]?`<p>${esc(ls[0])}</p>`:'')};
+
+/* ---------- render ---------- */
+let typer;
+function render(){
+  const P=D.profile,ps=pubs();
+  document.title=`${P.name||''} — Forest Sciences`;
+  $('navName').textContent=P.name||'';
+  const ini=esc(String(P.name||'').split(' ').map(w=>w[0]).join('').slice(0,2));
+  $('navAv').innerHTML=P.photo?`<img src="${esc(P.photo)}" alt="">`:ini;
+  const h=$('hName');h.setAttribute('aria-label',P.name||'');
+  h.innerHTML=String(P.name||'').split(' ').map((w,wi)=>`<span style="animation-delay:${wi*.12}s" aria-hidden="true">${esc(w)}</span>`).join(' ');
+  $('hTitle').textContent=P.title||'';$('hAff').textContent=[P.affiliation,P.location].filter(Boolean).join(' · ');
+  $('status').querySelector('span').textContent=P.status||'';$('status').style.display=P.status?'':'none';
+  if(P.photo&&P.photoCutout){$('disc').innerHTML='';$('cut').hidden=false;$('cut').innerHTML=`<img src="${esc(P.photo)}" alt="${esc(P.name)}">`}
+  else{$('cut').hidden=true;$('disc').innerHTML=P.photo?`<img src="${esc(P.photo)}" alt="${esc(P.name)}">`:`<span class="mono">${ini}</span>`}
+  const yrs=ps.map(p=>+p.year).filter(Boolean),{m:co}=coauthors();
+  $('b1').innerHTML=`<b>${ps.length}</b> papers<small>peer-reviewed</small>`;
+  $('b2').innerHTML=`CLIMEX · MaxEnt · ArcGIS<small>core toolkit</small>`;
+  $('b3').innerHTML=`${esc(P.location||'')}<small>${yrs.length?'publishing since '+Math.min(...yrs):''}</small>`;
+  $('hCtas').innerHTML=`<a class="btn y mag" href="#papers">${I.doc} Explore papers</a>`+(list(P.email)[0]?`<a class="btn mag" href="mailto:${esc(list(P.email)[0])}">${I.mail} Contact</a>`:'')+(P.cv?`<a class="btn mag" href="${esc(P.cv)}">Download CV</a>`:'');
+  $('social').innerHTML=(D.links||[]).map(l=>`<a class="glass" href="${esc(l.url)}" aria-label="${esc(l.label)}" title="${esc(l.label)}">${linkIcon(l.url)}</a>`).join('');
+  const js=[...new Set(ps.map(p=>p.journal).filter(Boolean))];
+  $('statBox').innerHTML=[[ps.length,'peer-reviewed papers'],[ps.filter(lead).length,'as first or co-first author'],[ps.filter(corr).length,'as corresponding author'],[co.size,'co-authors'],[(D.review||[]).length,'journals reviewed for']].map(([n,l])=>`<div><b data-n="${n}">${n}</b><span>${esc(l)}</span></div>`).join('');
+  $('mq').innerHTML=[...js,...js].map(j=>`<span>${esc(j)}</span>`).join('');
+  $('bio').innerHTML=String(P.bio||'').split(/\n\s*\n/).map(t=>`<p>${esc(t)}</p>`).join('');
+  $('skills').innerHTML=(D.skills||[]).map(s=>`<div><dt>${esc(s.group)}</dt><dd>${esc(s.items)}</dd></div>`).join('')+((D.interests||[]).length?`<div><dt>Interests</dt><dd>${esc(D.interests.join(', '))}</dd></div>`:'');
+  const icons=[I.bug,I.map,I.tree,I.land];
+  $('themeGrid').innerHTML=(D.themes||[]).map((t,i)=>{const c=C[t.color]||'var(--y)',n=ps.filter(p=>tags(p).includes(t.tag)).length;return `<button type="button" class="theme glass spot rv" data-tag="${esc(t.tag)}" style="transition-delay:${i*.08}s"><div class="ic" style="background:color-mix(in srgb,${c} 16%,transparent);color:${c}">${icons[i%4]}</div><h3>${esc(t.name)}</h3><p>${esc(t.text)}</p><div class="n"><span style="color:${c}">See papers</span><b>${n}</b></div></button>`}).join('');
+  renderBars();buildNet();
+  $('pubHead').textContent=`${ps.length} peer-reviewed papers`;
+  const all=['All','Featured',...new Set(ps.flatMap(tags))];if(!all.includes(tag))tag='All';
+  $('filt').innerHTML=all.map(t=>`<button type="button" aria-pressed="${t===tag}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  renderWall();
+  const when=(s,e)=>esc([s,e].filter(Boolean).join(' – '));
+  $('exp').innerHTML=(D.experience||[]).map(x=>`<li class="glass spot rv">${x.start||x.end?`<span class="when">${when(x.start,x.end)}</span>`:''}<strong>${esc(x.role)}</strong>${x.org?`<span class="org">${esc(x.org)}</span>`:''}${textBlock(x.text)}</li>`).join('');
+  $('edu').innerHTML=(D.education||[]).map(x=>`<li class="glass spot rv"><span class="when">${when(x.start,x.end)}</span><strong>${esc(x.degree)}</strong><span class="org">${esc(x.org)}</span>${textBlock(x.text)}</li>`).join('');
+  const G=gal(),pick=u=>G.find(g=>g.use===u);
+  $('eduPhoto').innerHTML=photoFig(pick('education'),'rv');$('awPhoto').innerHTML=photoFig(pick('awards'));$('tkPhoto').innerHTML=photoFig(pick('talks'));
+  const ac=['var(--y)','var(--g)','var(--r)','var(--ink)'];
+  const acad=(D.awards||[]).filter(a=>(a.kind||'Academic')!=='Sport'),sport=(D.awards||[]).filter(a=>a.kind==='Sport');
+  $('aw').innerHTML=acad.map((x,i)=>`<article class="glass spot rv" style="transition-delay:${(i%4)*.06}s"><span style="color:${ac[i%4]}">${I.cup}</span><div class="yr">${esc(x.year)}</div><h4>${esc(x.title)}</h4><p>${esc(x.org)}</p></article>`).join('');
+  $('talks').innerHTML=(D.talks||[]).map(t=>`<li><span class="d">${esc(t.date)}</span><div><strong>${esc(t.title)}</strong><span>${esc(t.event)}</span></div></li>`).join('');
+  $('revH').textContent=`Peer reviewer for ${(D.review||[]).length} journals`;
+  $('rev').innerHTML=(D.review||[]).map(j=>`<span>${esc(j)}</span>`).join('');
+  $('mem').innerHTML=(D.memberships||[]).map(m=>`<p style="margin:0 0 6px">${esc(m.name)}<br><small style="color:var(--dim)">Member since ${esc(m.since)}</small></p>`).join('')||'<p style="color:var(--dim)">None listed</p>';
+  $('langs').innerHTML=(D.languages||[]).map(l=>`<span>${esc(l.name)} <em>${esc(l.level)}</em></span>`).join('');
+  $('gal').innerHTML=G.filter(g=>!g.use||g.use==='moments').map(g=>photoFig(g,'rv')).join('');
+  $('sport').innerHTML=sport.map(s=>`<li><b>${esc(s.title)}</b><span>${esc(s.year)}</span></li>`).join('');
+  $('hob').innerHTML=(D.hobbies||[]).map(h=>`<span>${esc(h)}</span>`).join('');
+  const em=list(P.email),ph=list(P.phone);
+  $('cCtas').innerHTML=em[0]?`<a class="btn y mag" href="mailto:${esc(em[0])}">${I.mail} Send an email</a><button class="btn mag" type="button" id="cpMail">Copy address</button>`:'';
+  $('cl').innerHTML=em.map(e=>`<a href="mailto:${esc(e)}">${I.mail}<span><small>Email</small>${esc(e)}</span></a>`).join('')+ph.map(p=>`<div>${I.phone}<span><small>Phone</small>${esc(p)}</span></div>`).join('')+(P.location?`<div>${I.pin}<span><small>Based in</small>${esc(P.location)}</span></div>`:'')+(D.links||[]).map(l=>`<a href="${esc(l.url)}">${linkIcon(l.url)}<span><small>${esc(l.label)}</small>${esc(l.url.replace(/^https?:\/\/(www\.)?/,'').replace(/[?#].*$/,'').replace(/\/$/,''))}</span></a>`).join('');
+  $('foot').textContent=`${D.footer||''} ${new Date().getFullYear()}`;
+  $('draftNote').textContent=hasDraft?'Showing unpublished edits saved in this browser.':'';
+  clearInterval(typer);startType();observe();
+}
+
+function renderBars(){
+  const ps=pubs(),yrs=ps.map(p=>+p.year).filter(Boolean);if(!yrs.length){$('bars').innerHTML='';return}
+  const y0=Math.min(...yrs),y1=Math.max(...yrs),cols=[];let mx=1;
+  for(let y=y0;y<=y1;y++){const a=ps.filter(p=>+p.year===y),L=a.filter(lead).length,Cn=a.filter(p=>!lead(p)&&corr(p)).length,O=a.length-L-Cn;mx=Math.max(mx,a.length);cols.push({y,L,Cn,O,n:a.length})}
+  $('bars').innerHTML=cols.map((c,i)=>`<div class="col"><span class="n">${c.n||''}</span><div class="stk" style="height:${c.n/mx*100}%;transition-delay:${i*.08}s">${c.L?`<i style="flex:${c.L};background:var(--y)"></i>`:''}${c.Cn?`<i style="flex:${c.Cn};background:var(--g)"></i>`:''}${c.O?`<i style="flex:${c.O};background:rgba(255,255,255,.35)"></i>`:''}</div><span class="yl">${String(c.y).slice(2)==String(c.y).slice(2)?"'"+String(c.y).slice(2):c.y}</span></div>`).join('');
+  $('bars').querySelectorAll('.stk').forEach(s=>{s.style.display='flex'});
+  $('bars').classList.remove('in');$('bars').classList.add('rv');
+}
+
+/* ---------- co-author network ---------- */
+const cvN=$('netC'),nx=cvN.getContext('2d');let N=[],E=[],W=0,H=0,hover=null,drag=null,netRun=false,netT=0;
+function buildNet(){
+  const {m,pairs}=coauthors(),old=new Map(N.map(n=>[n.name,n]));
+  N=[{name:D.profile.name||'Me',me:true,n:(D.publications||[]).length,x:0,y:0,vx:0,vy:0}];
+  [...m].sort((a,b)=>b[1]-a[1]).forEach(([name,n],i)=>{const o=old.get(name),a=i*2.399;N.push(o?{...o,n}:{name,n,x:Math.cos(a)*(40+i*2),y:Math.sin(a)*(40+i*2)*.7,vx:0,vy:0})});
+  const idx=new Map(N.map((n,i)=>[n.name,i]));E=[...pairs].map(([k,w])=>{const [a,b]=k.split('|');return [idx.get(a),idx.get(b),w]});
+  $('netH').textContent=`Co-author network · ${m.size} collaborators`;
+  $('topCo').innerHTML=[...m].sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>1).slice(0,6).map(([n,c])=>`<span>${esc(n)}<b>${c}</b></span>`).join('');
+  sizeNet();if(RM){for(let k=0;k<400;k++)step();drawNet()}
+}
+function sizeNet(){const r=cvN.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cvN.width=W*d;cvN.height=H*d;nx.setTransform(d,0,0,d,0,0)}
+const rad=n=>n.me?20:3.5+Math.min(n.n,6)*1.9;
+function step(){
+  netT+=.01;
+  for(let i=1;i<N.length;i++){const a=N[i];
+    for(let j=i+1;j<N.length;j++){const b=N[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01;if(d2>14400)continue;const f=12/d2;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f}
+    const th=Math.atan2(a.y/(H*.42),a.x/(W*.44)),k=1.02-Math.min(a.n,5)*.16,gx=Math.cos(th)*W*.44*k,gy=Math.sin(th)*H*.40*k;a.vx+=(gx-a.x)*.02;a.vy+=(gy-a.y)*.02;
+    a.vx+=Math.sin(netT+i)*.03;a.vy+=Math.cos(netT*1.3+i)*.03}
+  for(const [p,q,w] of E){if(p==null||q==null)continue;const a=N[p],b=N[q],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)+.01,f=(d-60)*.0005*w;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f}
+  for(let i=1;i<N.length;i++){const a=N[i];if(a===drag)continue;a.vx*=.86;a.vy*=.86;a.x+=a.vx;a.y+=a.vy;const lx=W/2-14,ly=H/2-14;a.x=Math.max(-lx,Math.min(lx,a.x));a.y=Math.max(-ly,Math.min(ly,a.y))}
+}
+function drawNet(){
+  nx.clearRect(0,0,W,H);nx.save();nx.translate(W/2,H/2);
+  const hi=hover&&!hover.me?hover:null,hiI=hi?N.indexOf(hi):-1;
+  for(const [p,q,w] of E){if(p==null||q==null)continue;const on=hiI>=0&&(p===hiI||q===hiI);nx.strokeStyle=on?'rgba(46,230,107,.6)':'rgba(255,255,255,.045)';nx.lineWidth=on?1.4:1;nx.beginPath();nx.moveTo(N[p].x,N[p].y);nx.lineTo(N[q].x,N[q].y);nx.stroke()}
+  for(let i=1;i<N.length;i++){const a=N[i];nx.strokeStyle=a===hi?'rgba(255,214,10,.9)':`rgba(255,214,10,${.07+Math.min(a.n,5)*.06})`;nx.lineWidth=a===hi?2:1;nx.beginPath();nx.moveTo(0,0);nx.lineTo(a.x,a.y);nx.stroke()}
+  for(let i=1;i<N.length;i++){const a=N[i],r=rad(a),col=a.n>=3?'#ffd60a':a.n===2?'#2ee66b':'rgba(245,246,242,.75)';nx.beginPath();nx.arc(a.x,a.y,r+(a===hi?3:0),0,7);nx.fillStyle=col;nx.shadowColor=col;nx.shadowBlur=a.n>=2?14:0;nx.fill();nx.shadowBlur=0;
+    if(a===hi){nx.font='600 12px Sora,sans-serif';nx.fillStyle='#f5f6f2';nx.textAlign='center';nx.fillText(a.name,a.x,a.y-r-7)}}
+  const g=nx.createRadialGradient(0,0,2,0,0,24);g.addColorStop(0,'#ffd60a');g.addColorStop(1,'#2ee66b');nx.beginPath();nx.arc(0,0,20,0,7);nx.fillStyle=g;nx.shadowColor='#ffd60a';nx.shadowBlur=30;nx.fill();nx.shadowBlur=0;
+  nx.fillStyle='#000';nx.font='800 13px Sora,sans-serif';nx.textAlign='center';nx.textBaseline='middle';nx.fillText(String(D.profile.name||'').split(' ').map(w=>w[0]).join('').slice(0,2),0,1);nx.textBaseline='alphabetic';
+  nx.restore();
+}
+function netLoop(){if(netRun){step();drawNet()}if(!RM)requestAnimationFrame(netLoop)}
+const at=e=>{const r=cvN.getBoundingClientRect(),x=e.clientX-r.left-W/2,y=e.clientY-r.top-H/2;let best=null,bd=1e9;for(const n of N){const d=Math.hypot(n.x-x,n.y-y);if(d<rad(n)+8&&d<bd){bd=d;best=n}}return {best,x,y}};
+cvN.addEventListener('pointermove',e=>{const {best,x,y}=at(e);if(drag){drag.x=x;drag.y=y;drag.vx=drag.vy=0}hover=drag||best;const t=$('netTip');if(hover&&!hover.me){t.innerHTML=`${esc(hover.name)}<small>${hover.n} paper${hover.n>1?'s':''} together</small>`;t.style.left=hover.x+W/2+'px';t.style.top=hover.y+H/2-rad(hover)+'px';t.style.opacity=1}else t.style.opacity=0;cvN.style.cursor=best?'pointer':'grab';if(RM)drawNet()});
+cvN.addEventListener('pointerdown',e=>{const {best}=at(e);if(best&&!best.me){drag=best;cvN.setPointerCapture(e.pointerId)}});
+cvN.addEventListener('pointerup',()=>{drag=null});cvN.addEventListener('pointerleave',()=>{hover=null;$('netTip').style.opacity=0});
+new ResizeObserver(()=>{sizeNet();if(RM)drawNet()}).observe(cvN);
+new IntersectionObserver(([en])=>netRun=en.isIntersecting).observe($('net'));
+
+function renderWall(){
+  const q=query.toLowerCase();
+  const L=pubs().filter(p=>(tag==='All'||(tag==='Featured'?p.featured:tags(p).includes(tag)))&&(!q||[p.title,p.journal,p.authors,p.tags,p.abstract].join(' ').toLowerCase().includes(q)));
+  $('wall').innerHTML=L.length?L.map((p,k)=>`<button type="button" class="card rv" data-i="${p._i}" style="transition-delay:${Math.min(k,8)*.05}s" aria-label="Preview: ${esc(p.title)}"><div style="position:relative">${p.award?`<span class="rib">${esc(p.award.replace(/ \d{4}.*$/,''))}</span>`:''}${titlePage(p)}<div class="hov"><span>Preview</span><span class="go" data-open="${p._i}">Open ↗</span></div></div><div class="cap"><b>${esc(tags(p).slice(0,2).join(' · '))}</b><span>${p.featured?'<em class="star">★ Featured</em>':`<span class="${lead(p)||corr(p)?'role':''}">${esc(roleTxt(p))}</span>`}</span></div></button>`).join(''):'<p class="empty">No papers match. Clear the search or choose All.</p>';
+  observe();
+}
+
+/* ---------- paper modal ---------- */
+let lastFocus;
+function openPaper(i){
+  const p=D.publications[i];if(!p)return;lastFocus=document.activeElement;
+  $('mbox').innerHTML=`<button class="mx" type="button" aria-label="Close" id="mClose">×</button>${titlePage(p)}<div class="mi"><div class="jrn">${esc(p.journal)} · ${esc(p.year)}${p.volume?` · Vol. ${esc(p.volume)}`:''}${p.issue?`(${esc(p.issue)})`:''}${p.pages?`, ${esc(p.pages)}`:''}</div><h3 id="mTitle">${esc(p.title)}</h3><div class="au">${hl(p.authors)}</div><div class="tags">${p.award?`<span class="a">${esc(p.award)}</span>`:''}<span class="r">${esc(roleTxt(p))}</span>${tags(p).map(t=>`<span>${esc(t)}</span>`).join('')}</div><h4>Abstract</h4><p class="abs">${p.abstract?esc(p.abstract):'The abstract is available on the journal’s website.'}</p><div class="row"><a class="btn y" href="${esc(webUrl(p))}" target="_blank" rel="noopener">${I.ext} Read on journal website</a>${p.doi?`<a class="btn" href="${esc(doiUrl(p))}" target="_blank" rel="noopener">DOI</a>`:''}<button class="btn" type="button" data-c="cite">Copy citation</button><button class="btn" type="button" data-c="bib">Copy BibTeX</button></div><div class="msg" id="mMsg" role="status"></div></div>`;
+  const m=$('modal');m.hidden=false;requestAnimationFrame(()=>m.classList.add('open'));document.body.style.overflow='hidden';$('mClose').focus();
+  $('mbox').onclick=async e=>{const b=e.target.closest('[data-c]');if(b)$('mMsg').textContent=await copy(b.dataset.c==='bib'?bib(p):cite(p),b.dataset.c==='bib'?'BibTeX copied.':'Citation copied.')};
+  $('mClose').onclick=closePaper;
+}
+function closePaper(){const m=$('modal');m.classList.remove('open');setTimeout(()=>{m.hidden=true},250);document.body.style.overflow='';lastFocus?.focus?.()}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closePaper()});
+$('wall').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.stopPropagation();const a=document.createElement('a');a.href=webUrl(D.publications[+o.dataset.open]);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return}const c=e.target.closest('.card');if(c)openPaper(+c.dataset.i)});
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);return ok}catch(e){return 'Copy was blocked by the browser. Select the text manually.'}}
+document.addEventListener('click',async e=>{if(e.target.id==='cpMail')e.target.textContent=await copy(list(D.profile.email)[0],'Copied ✓')});
+
+/* ---------- lightbox ---------- */
+let lbi=0;
+function showLb(i){const G=gal();if(!G.length)return;lbi=(i+G.length)%G.length;const g=G[lbi];$('lbI').src=g.src;$('lbI').alt=g.caption||'';$('lbC').innerHTML=`${esc(g.caption)}<small>${esc([g.place,g.year].filter(Boolean).join(' · '))}</small>`}
+function openLb(src){const G=gal();lastFocus=document.activeElement;showLb(Math.max(0,G.findIndex(g=>g.src===src)));const l=$('lb');l.hidden=false;requestAnimationFrame(()=>l.classList.add('open'));document.body.style.overflow='hidden';$('lbX').focus()}
+function closeLb(){const l=$('lb');l.classList.remove('open');setTimeout(()=>l.hidden=true,250);document.body.style.overflow='';lastFocus?.focus?.()}
+document.addEventListener('click',e=>{const f=e.target.closest('.photo[data-g]');if(f)openLb(f.dataset.g)});
+$('lbX').onclick=closeLb;$('lbP').onclick=()=>showLb(lbi-1);$('lbN').onclick=()=>showLb(lbi+1);
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+
+/* ---------- interactions ---------- */
+$('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tag=b.dataset.t;[...$('filt').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderWall()});
+$('q').addEventListener('input',e=>{query=e.target.value;renderWall()});
+$('themeGrid').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;tag=b.dataset.tag;query='';$('q').value='';render();$('papers').scrollIntoView({behavior:RM?'auto':'smooth'})});
+const cur=$('cur');let cx=-100,cy=-100,tx=-100,ty=-100;
+document.addEventListener('pointermove',e=>{
+  tx=e.clientX;ty=e.clientY;if(e.pointerType==='mouse')cur.style.opacity=1;
+  const g=e.target.closest?.('.spot');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')}
+  cur.classList.toggle('big',!!e.target.closest?.('a,button,.card,.photo,canvas'));
+  if(RM||e.pointerType!=='mouse')return;
+  const c=e.target.closest?.('.card .tp');document.querySelectorAll('.card .tp[style*=rotate]').forEach(t=>{if(t!==c)t.style.transform=''});
+  if(c&&!c.closest('.mbox')){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(10px)`}
+  const m=e.target.closest?.('.mag');document.querySelectorAll('.mag[style*=translate]').forEach(b=>{if(b!==m)b.style.transform=''});
+  if(m){const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`}
+},{passive:true});
+document.addEventListener('pointerleave',()=>cur.style.opacity=0);
+(function cl(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;if(FINE&&!RM)requestAnimationFrame(cl)})();
+$('top').addEventListener('pointermove',e=>{if(RM||e.pointerType!=='mouse')return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('portrait').style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`});
+$('top').addEventListener('pointerleave',()=>$('portrait').style.transform='');
+function startType(){
+  const roles=(D.profile.roles||[]).filter(Boolean),el=$('typeT');if(!roles.length){el.textContent='';return}
+  if(RM){el.textContent=roles[0];return}
+  let r=0,i=0,del=false,wait=0;
+  typer=setInterval(()=>{if(wait){wait--;return}const w=roles[r];if(!del){i++;if(i>=w.length){del=true;wait=28}}else{i--;if(i<=0){del=false;r=(r+1)%roles.length;wait=4}}el.textContent=w.slice(0,i)},55);
+}
+let io;
+function observe(){
+  io??=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);if(en.target.id==='statBox')countUp()}}),{threshold:.12,rootMargin:'0px 0px -40px'});
+  document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+}
+function countUp(){if(RM)return;document.querySelectorAll('#statBox b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+const navIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('.nav .links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['research','impact','papers','career','recognition','moments','contact'].forEach(s=>navIO.observe($(s)));
+function onScroll(){const h=document.documentElement,sc=h.scrollTop/(h.scrollHeight-h.clientHeight||1);$('prog').style.transform=`scaleX(${sc})`;
+  document.querySelectorAll('.tl').forEach(t=>{const r=t.getBoundingClientRect(),v=Math.max(0,Math.min(1,(innerHeight*.75-r.top)/r.height));t.style.setProperty('--p',v)})}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- live suitability field ---------- */
+const cv=$('field'),cx2=cv.getContext('2d');let fw=0,fh=0,img,mouse={x:-1,y:-1},run=true,last=0;
+const stops=[[5,6,5],[12,48,26],[46,230,107],[255,214,10],[255,77,77]];
+const LUT=[];for(let k=0;k<10;k++){const v=k/9*(stops.length-1),a=Math.floor(Math.min(v,stops.length-2)),f=v-a;LUT.push(stops[a].map((c,j)=>Math.round(c+(stops[a+1][j]-c)*f)))}
+const spots=[[.7,.35,.9],[.85,.7,.7],[.55,.6,.6],[.92,.2,.5]];
+function size(){const s=Math.max(8,Math.round(Math.min(innerWidth,1600)/110));fw=Math.ceil(cv.clientWidth/s);fh=Math.ceil(cv.clientHeight/s);cv.width=fw;cv.height=fh;img=cx2.createImageData(fw,fh)}
+function frame(t){
+  if(run&&t-last>45){last=t;const T=t/1000,d=img.data,asp=fw/fh;
+    for(let y=0;y<fh;y++)for(let x=0;x<fw;x++){const u=x/fw,v=y/fh;
+      let s=.5*Math.sin(u*7+T*.35)*Math.cos(v*6-T*.28)+.3*Math.sin((u+v)*11-T*.5)+.2*Math.sin(u*17-v*13+T*.7);
+      for(const [px,py,a] of spots){const qx=px+.06*Math.sin(T*.3+a*9),qy=py+.08*Math.cos(T*.25+a*7);s+=a*2.1*Math.exp(-((u-qx)**2*asp*asp+(v-qy)**2)/.02)}
+      if(mouse.x>=0)s+=1.4*Math.exp(-(((u-mouse.x)*asp)**2+(v-mouse.y)**2)/.012);
+      const k=Math.max(0,Math.min(9,Math.floor((s+.55)*3.4))),c=LUT[k],o=(y*fw+x)*4;d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255}
+    cx2.putImageData(img,0,0)}
+  if(!RM)requestAnimationFrame(frame);
+}
+size();addEventListener('resize',size);
+$('top').addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}});
+$('top').addEventListener('pointerleave',()=>mouse={x:-1,y:-1});
+new IntersectionObserver(([en])=>run=en.isIntersecting).observe($('top'));
+document.addEventListener('visibilitychange',()=>run=!document.hidden);
+requestAnimationFrame(t=>{last=-99;frame(t)});
+
+/* ---------------- Editor ---------------- */
+const F={
+  publications:{one:'paper',label:p=>`${p.year||'?'} — ${p.title||'New paper'}`,fields:[['title','Title'],['authors','Authors (comma separated)'],['journal','Journal'],['year','Year','number'],['volume','Volume'],['issue','Issue'],['pages','Pages or article number'],['doi','DOI (e.g. 10.3390/f14061260)'],['url','Journal web page (opens on click; DOI link used if empty)'],['role','Your role if not first author: Co-first author or Corresponding author'],['award','Award or highlight (shows as a red ribbon)'],['abstract','Abstract','area'],['tags','Topics (comma separated, used as filters)'],['cover','First-page image (optional): file name like img/paper.png, or upload','img'],['featured','Pin as featured paper','check']],blank:()=>({year:new Date().getFullYear(),title:'',authors:'',journal:'',volume:'',issue:'',pages:'',doi:'',url:'',role:'',award:'',abstract:'',tags:'',cover:'',featured:false})},
+  gallery:{one:'photo',label:x=>x.caption||'New photo',fields:[['src','Photo — upload, or a file name like img/photo.webp','img'],['caption','Caption'],['place','Place'],['year','Year'],['use','Also show in: education, talks or awards (or leave as moments)'],['focus','Crop focus, e.g. 50% 30% (horizontal, vertical)']],blank:()=>({src:'',caption:'',place:'',year:'',use:'moments',focus:'50% 30%'})},
+  themes:{one:'theme',label:x=>x.name||'New theme',fields:[['name','Name'],['tag','Topic it shows (must match a paper topic)'],['color','Colour: green, yellow, red or white'],['text','Short description','area']],blank:()=>({name:'',tag:'',color:'green',text:''})},
+  experience:{one:'role',label:x=>`${x.role||'New role'}${x.org?' — '+x.org:''}`,fields:[['role','Role'],['org','Organisation'],['start','Start'],['end','End (or Present)'],['text','Description (one item per line shows as chips)','area']],blank:()=>({role:'',org:'',start:'',end:'Present',text:''})},
+  education:{one:'degree',label:x=>x.degree||'New degree',fields:[['degree','Degree'],['org','Institution'],['start','Start'],['end','End'],['text','Notes','area']],blank:()=>({degree:'',org:'',start:'',end:'',text:''})},
+  awards:{one:'award',label:x=>`${x.year||''} ${x.title||'New award'}`,fields:[['title','Award'],['org','Given by'],['year','Year'],['kind','Kind: Academic or Sport']],blank:()=>({title:'',org:'',year:'',kind:'Academic'})},
+  talks:{one:'talk',label:x=>`${x.date||''} ${x.title||'New talk'}`,fields:[['date','Date'],['title','Title (or “Attendee”)'],['event','Event and place']],blank:()=>({date:'',title:'',event:''})},
+  skills:{one:'skill group',label:x=>x.group||'New group',fields:[['group','Group'],['items','Tools and methods']],blank:()=>({group:'',items:''})},
+  languages:{one:'language',label:x=>x.name||'New language',fields:[['name','Language'],['level','Level']],blank:()=>({name:'',level:''})},
+  memberships:{one:'membership',label:x=>x.name||'New membership',fields:[['name','Society'],['since','Since']],blank:()=>({name:'',since:''})},
+  links:{one:'link',label:x=>x.label||'New link',fields:[['label','Name'],['url','Address (https://...)']],blank:()=>({label:'',url:''})}
+};
+const PF=[['photo','Profile photo — upload, or a file name like img/me.png','img'],['photoCutout','Photo has a transparent background (lets your head rise out of the circle)','check'],['name','Name'],['title','Title'],['status','Status line (leave empty to hide)'],['affiliation','Current affiliation'],['location','Location'],['roles','Rotating focus after “Modelling …” (one per line)','lines'],['bio','About you (blank line = new paragraph)','area'],['email','Email (separate several with ;)'],['phone','Phone (separate several with ;)'],['cv','CV link (optional)']];
+const TABS=[['profile','Profile'],['publications','Papers'],['gallery','Photos'],['experience','Experience'],['education','Education'],['awards','Awards'],['talks','Talks'],['service','Service'],['themes','Themes'],['skills','Skills'],['more','Interests & links'],['help','How to publish']];
+let tab='publications',timer,lastDel=null;
+const msg=t=>{$('edMsg').textContent=t};
+const dec=s=>{const t=document.createElement('textarea');for(let k=0;k<3;k++){t.innerHTML=s;s=t.value}return s};
+function save(){hasDraft=true;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){msg('This browser is out of storage space. Download data.js now so you don’t lose edits.')}clearTimeout(timer);timer=setTimeout(render,300)}
+const inp=(path,k,label,type,val)=>{const id=`f-${path}-${k}`.replace(/\W/g,'-');
+  if(type==='check')return `<label><input type="checkbox" style="width:auto" data-p="${path}" data-k="${k}" ${val?'checked':''}> ${esc(label)}</label>`;
+  if(type==='img')return `<label for="${id}">${esc(label)}</label><input id="${id}" data-p="${path}" data-k="${k}" value="${esc(String(val||'').startsWith('data:')?'(uploaded image)':val)}"><input type="file" accept="image/*" data-up="${path}" data-k="${k}" aria-label="Upload image">${val?`<img class="thumb" src="${esc(val)}" alt="">`:''}`;
+  if(type==='area'||type==='lines')return `<label for="${id}">${esc(label)}</label><textarea id="${id}" data-p="${path}" data-k="${k}" data-t="${type}">${esc(type==='lines'?(val||[]).join('\n'):val)}</textarea>`;
+  return `<label for="${id}">${esc(label)}</label><input id="${id}" ${type==='number'?'inputmode="numeric"':''} data-p="${path}" data-k="${k}" value="${esc(val)}">`};
+function lst(sec,openIdx){const c=F[sec],arr=D[sec]||(D[sec]=[]);
+  const order=sec==='publications'?arr.map((x,i)=>i).sort((a,b)=>(arr[b].year||0)-(arr[a].year||0)):arr.map((x,i)=>i);
+  return (sec==='publications'?`<div class="doi"><input id="doiIn" placeholder="Paste a DOI to add a paper"><button class="sm go" type="button" id="doiGo">Fill from DOI</button></div><p class="note">Fills title, authors, journal, year, pages, abstract and journal link from Crossref. If it can’t connect, add the paper by hand.</p>`:'')+
+  `<button class="sm go" type="button" data-add="${sec}">Add ${c.one}</button><p class="note">${arr.length} item(s).</p>`+
+  order.map(i=>`<details ${i===openIdx?'open':''}><summary>${esc(c.label(arr[i]))}</summary><div>${c.fields.map(([k,l,t])=>inp(sec+'.'+i,k,l,t,arr[i][k])).join('')}<div class="row">${sec!=='publications'?`<button class="sm" type="button" data-mv="${sec}.${i}.-1">Move up</button><button class="sm" type="button" data-mv="${sec}.${i}.1">Move down</button>`:''}<button class="sm danger" type="button" data-del="${sec}.${i}">Delete</button></div></div></details>`).join('')}
+function edRender(openIdx){
+  $('edTabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" type="button" aria-selected="${k===tab}" data-tab="${k}">${l}</button>`).join('');
+  let h='';
+  if(tab==='profile')h=PF.map(([k,l,t])=>inp('profile',k,l,t,D.profile[k])).join('')+inp('root','footer','Footer text','',D.footer)+inp('root','highlightNames','Your name in author lists (comma separated, shown bold)','',(D.highlightNames||[]).join(', '));
+  else if(tab==='service')h=inp('root','review','Journals you review for (one per line)','lines',D.review)+'<h3 style="margin:22px 0 8px;font-size:16px">Memberships</h3>'+lst('memberships',openIdx)+'<h3 style="margin:22px 0 8px;font-size:16px">Languages</h3>'+lst('languages');
+  else if(tab==='more')h=inp('root','interests','Research interests (one per line)','lines',D.interests)+inp('root','hobbies','Interests outside research (one per line)','lines',D.hobbies)+'<h3 style="margin:22px 0 8px;font-size:16px">Links</h3>'+lst('links',openIdx);
+  else if(tab==='help')h=`<p>Edits save in this browser as you type and show on the page at once. Visitors see them after you publish:</p><ol><li>Click <b>Download data.js</b> (or <b>Copy data.js</b> and paste it into the file).</li><li>Replace <code>data.js</code> in your site folder. Photos you uploaded are stored inside data.js; photos you referenced by file name (like <code>img/…</code>) must be in the folder.</li><li>In Netlify, open your site → <b>Deploys</b> → drag the whole folder onto the drop area.</li></ol><p>Then click <b>Discard my edits</b> so this browser shows the live version.</p><p class="note">Open the editor any time by adding <code>#edit</code> to your site address.</p><h3 style="font-size:16px">Current data.js (start)</h3><pre>${esc(out().slice(0,2500))}…</pre>`;
+  else h=lst(tab,openIdx);
+  $('edBody').innerHTML=h;
+}
+function out(){return `/* Portfolio content. Edit with the site's editor (add #edit to the address) or by hand. */\nwindow.PORTFOLIO = ${JSON.stringify(D,null,2)};\n`}
+function setVal(p,k,v){if(p==='root')D[k]=v;else if(p==='profile')D.profile[k]=v;else{const [s,i]=p.split('.');D[s][+i][k]=v;const sm=document.querySelector(`#edBody [data-p="${p}"]`)?.closest('details')?.querySelector('summary');if(sm)sm.textContent=F[s].label(D[s][+i])}}
+function openEd(){const e=$('ed');e.hidden=false;requestAnimationFrame(()=>e.classList.add('open'));edRender();if(location.hash!=='#edit')history.replaceState(null,'','#edit')}
+function closeEd(){const e=$('ed');e.classList.remove('open');setTimeout(()=>e.hidden=true,300);if(location.hash==='#edit')history.replaceState(null,'',location.pathname+location.search)}
+$('openEd').onclick=openEd;$('closeEd').onclick=closeEd;
+$('edTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;edRender()}});
+$('edBody').addEventListener('input',e=>{const t=e.target,p=t.dataset.p,k=t.dataset.k;if(!p||t.type==='file')return;if(t.value==='(uploaded image)')return;
+  let v=t.type==='checkbox'?t.checked:t.value;
+  if(t.dataset.t==='lines')v=t.value.split('\n').map(s=>s.trim()).filter(Boolean);
+  else if(k==='highlightNames')v=t.value.split(',').map(s=>s.trim()).filter(Boolean);
+  else if(k==='year'&&p.startsWith('publications'))v=parseInt(t.value)||t.value;
+  setVal(p,k,v);save()});
+$('edBody').addEventListener('change',e=>{const t=e.target;if(!t.dataset.up||!t.files[0])return;const f=t.files[0],big=t.dataset.k==='photo'?560:1100,png=t.dataset.k==='photo'&&/png|webp/.test(f.type);
+  const im=new Image();im.onload=()=>{const sc=Math.min(1,big/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);setVal(t.dataset.up,t.dataset.k,png?c.toDataURL('image/webp',.88):c.toDataURL('image/jpeg',.84));save();URL.revokeObjectURL(im.src);const i=t.dataset.up.split('.')[1];edRender(i!==undefined?+i:undefined);msg('Image added. It is stored inside data.js.')};
+  im.onerror=()=>msg('That file could not be read as an image. Try a JPG or PNG.');im.src=URL.createObjectURL(f)});
+$('edBody').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.add){const s=b.dataset.add;D[s]??=[];D[s].unshift(F[s].blank());save();edRender(0);msg('Added. Fill in the fields below.')}
+  if(b.dataset.del){const [s,i]=b.dataset.del.split('.');const gone=D[s].splice(+i,1)[0];lastDel=[s,+i,gone];save();edRender();msg(`Deleted “${F[s].label(gone)}”. `);$('edMsg').insertAdjacentHTML('beforeend','<button class="sm" type="button" id="undo">Undo</button>');$('undo').onclick=()=>{D[lastDel[0]].splice(lastDel[1],0,lastDel[2]);save();edRender(lastDel[1]);msg('Restored.')}}
+  if(b.dataset.mv){const [s,i,d]=b.dataset.mv.split('.').map((v,j)=>j?+v:v);const j=i+d;if(j<0||j>=D[s].length)return;[D[s][i],D[s][j]]=[D[s][j],D[s][i]];save();edRender(j)}
+  if(b.id==='doiGo'){const raw=$('doiIn').value.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//,'');if(!raw){msg('Paste a DOI first.');return}
+    if(D.publications.some(p=>String(p.doi).toLowerCase()===raw.toLowerCase())){msg('That DOI is already in your list.');return}
+    msg('Looking up '+raw+' …');
+    try{const r=await fetch('https://api.crossref.org/works/'+encodeURIComponent(raw));if(!r.ok)throw 0;const m=(await r.json()).message;
+      const p=F.publications.blank();p.title=dec((m.title||[''])[0].replace(/<[^>]+>/g,''));p.authors=(m.author||[]).map(a=>[a.given,a.family].filter(Boolean).join(' ')||a.name).join(', ');p.journal=(m['container-title']||[''])[0];
+      p.year=((m.published||m.issued||{})['date-parts']||[[new Date().getFullYear()]])[0][0];p.volume=m.volume||'';p.issue=m.issue||'';p.pages=m.page||m['article-number']||'';p.doi=m.DOI||raw;
+      p.abstract=dec(String(m.abstract||'').replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').replace(/^\s*Abstract\s*/i,'').trim();p.url=m.resource?.primary?.URL||'';
+      D.publications.unshift(p);save();edRender(0);msg('Added “'+p.title.slice(0,60)+'…”. Check the details and add topics.')}
+    catch(err){msg('Couldn’t reach Crossref for that DOI. Check it, or click Add paper and fill it in by hand.')}}
+});
+$('dl').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out()],{type:'text/javascript'}));a.download='data.js';document.body.appendChild(a);a.click();a.remove();msg('Downloaded data.js. Replace the file on your site to publish. If nothing downloaded, use Copy data.js.')}catch(e){msg('Download was blocked here. Use Copy data.js instead.')}};
+$('cp').onclick=async()=>msg(await copy(out(),'Copied the full data.js. Paste it over your data.js file to publish.'));
+$('rs').onclick=()=>{if($('rs').dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}D=JSON.parse(JSON.stringify(base));D.profile??={};hasDraft=false;delete $('rs').dataset.sure;$('rs').textContent='Discard my edits';render();edRender();msg('Edits discarded. Showing the published data.js.')}else{$('rs').dataset.sure=1;$('rs').textContent='Click again to discard';setTimeout(()=>{delete $('rs').dataset.sure;$('rs').textContent='Discard my edits'},3000)}};
+addEventListener('hashchange',()=>{if(location.hash==='#edit')openEd()});
+addEventListener('keydown',e=>{
+  if(!$('lb').hidden){if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')showLb(lbi-1);if(e.key==='ArrowRight')showLb(lbi+1);return}
+  if(e.key!=='Escape')return;if(!$('modal').hidden)closePaper();else if($('ed').classList.contains('open'))closeEd()});
+
+render();onScroll();netLoop();
+if(location.hash==='#edit')openEd();
+}
+</script>
+</body>
+</html>
