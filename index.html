@@ -326,7 +326,7 @@ footer button{background:none;border:0;color:var(--mute);font:inherit;text-decor
   <div><p class="kick">Contact</p><h2>Let’s work on what’s next.</h2><p class="lede">Collaboration on pest risk analysis, species distribution modelling, forest carbon or thesis supervision — get in touch.</p><div class="ctas" style="margin-top:28px" id="cCtas"></div></div>
   <div class="cl" id="cl"></div>
 </div></div></section>
-<footer><div class="wrap"><span id="foot"></span><span><span id="draftNote"></span> <button id="openEd" type="button">Edit site</button></span></div></footer>
+<footer><div class="wrap"><span id="foot"></span><span id="upd"></span></div><span id="draftNote" style="display:none"></span></footer>
 
 <style>
 .modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .25s}
@@ -384,7 +384,7 @@ footer button{background:none;border:0;color:var(--mute);font:inherit;text-decor
   <header><b>Edit your site</b><button class="sm" id="closeEd" type="button">Close</button></header>
   <div class="tabs" id="edTabs" role="tablist"></div>
   <div class="body" id="edBody"></div>
-  <footer><div class="row" style="margin:0"><button class="sm go" id="dl" type="button">Download data.js</button><button class="sm" id="cp" type="button">Copy data.js</button><button class="sm danger" id="rs" type="button">Discard my edits</button></div><div class="msg" id="edMsg" role="status"></div></footer>
+  <footer id="edBar"><div class="row" style="margin:0"><button class="sm go" id="pub" type="button">Publish to live site</button><button class="sm" id="dl" type="button">Download data.js</button><button class="sm" id="cp" type="button">Copy data.js</button><button class="sm danger" id="rs" type="button">Discard my edits</button></div><div class="msg" id="edMsg" role="status"></div></footer>
 </aside>
 
 <script src="data.js"></script>
@@ -396,7 +396,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 const base=JSON.parse(JSON.stringify(window.PORTFOLIO||{}));
 let D=base,hasDraft=false;
-try{const s=localStorage.getItem(KEY);if(s){D=JSON.parse(s);hasDraft=true}}catch(e){}
+const CFGK='portfolio-github-v1';
+const cfg=()=>{try{return JSON.parse(localStorage.getItem(CFGK)||'{}')}catch(e){return {}}};
+const OWNER=()=>!!cfg().token;
+try{const s=localStorage.getItem(KEY);if(s&&OWNER()){D=JSON.parse(s);hasDraft=true}}catch(e){}
 D.profile??={};
 let tag='All',query='';
 const C={green:'var(--g)',yellow:'var(--y)',red:'var(--r)',white:'var(--ink)'};
@@ -498,6 +501,7 @@ function render(){
   $('cl').innerHTML=em.map(e=>`<a href="mailto:${esc(e)}">${I.mail}<span><small>Email</small>${esc(e)}</span></a>`).join('')+ph.map(p=>`<div>${I.phone}<span><small>Phone</small>${esc(p)}</span></div>`).join('')+(P.location?`<div>${I.pin}<span><small>Based in</small>${esc(P.location)}</span></div>`:'')+(D.links||[]).map(l=>`<a href="${esc(l.url)}">${linkIcon(l.url)}<span><small>${esc(l.label)}</small>${esc(l.url.replace(/^https?:\/\/(www\.)?/,'').replace(/[?#].*$/,'').replace(/\/$/,''))}</span></a>`).join('');
   $('foot').textContent=`${D.footer||''} ${new Date().getFullYear()}`;
   $('draftNote').textContent=hasDraft?'Showing unpublished edits saved in this browser.':'';
+  $('upd').textContent=D.updated?'Last updated '+new Date(D.updated).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
   clearInterval(typer);startType();observe();
 }
 
@@ -657,7 +661,7 @@ const F={
   links:{one:'link',label:x=>x.label||'New link',fields:[['label','Name'],['url','Address (https://...)']],blank:()=>({label:'',url:''})}
 };
 const PF=[['photo','Profile photo — upload, or a file name like img/me.png','img'],['photoCutout','Photo has a transparent background (lets your head rise out of the circle)','check'],['name','Name'],['title','Title'],['status','Status line (leave empty to hide)'],['affiliation','Current affiliation'],['location','Location'],['roles','Rotating focus after “Modelling …” (one per line)','lines'],['bio','About you (blank line = new paragraph)','area'],['email','Email (separate several with ;)'],['phone','Phone (separate several with ;)'],['cv','CV link (optional)']];
-const TABS=[['profile','Profile'],['publications','Papers'],['gallery','Photos'],['experience','Experience'],['education','Education'],['awards','Awards'],['talks','Talks'],['service','Service'],['themes','Themes'],['skills','Skills'],['more','Interests & links'],['help','How to publish']];
+const TABS=[['connect','Connection'],['profile','Profile'],['publications','Papers'],['gallery','Photos'],['experience','Experience'],['education','Education'],['awards','Awards'],['talks','Talks'],['service','Service'],['themes','Themes'],['skills','Skills'],['more','Interests & links'],['help','How to publish']];
 let tab='publications',timer,lastDel=null;
 const msg=t=>{$('edMsg').textContent=t};
 const dec=s=>{const t=document.createElement('textarea');for(let k=0;k<3;k++){t.innerHTML=s;s=t.value}return s};
@@ -673,20 +677,23 @@ function lst(sec,openIdx){const c=F[sec],arr=D[sec]||(D[sec]=[]);
   `<button class="sm go" type="button" data-add="${sec}">Add ${c.one}</button><p class="note">${arr.length} item(s).</p>`+
   order.map(i=>`<details ${i===openIdx?'open':''}><summary>${esc(c.label(arr[i]))}</summary><div>${c.fields.map(([k,l,t])=>inp(sec+'.'+i,k,l,t,arr[i][k])).join('')}<div class="row">${sec!=='publications'?`<button class="sm" type="button" data-mv="${sec}.${i}.-1">Move up</button><button class="sm" type="button" data-mv="${sec}.${i}.1">Move down</button>`:''}<button class="sm danger" type="button" data-del="${sec}.${i}">Delete</button></div></div></details>`).join('')}
 function edRender(openIdx){
-  $('edTabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" type="button" aria-selected="${k===tab}" data-tab="${k}">${l}</button>`).join('');
+  const T=OWNER()?TABS:TABS.filter(t=>t[0]==='connect');if(!OWNER())tab='connect';
+  $('edBar').hidden=!OWNER();
+  $('edTabs').innerHTML=T.map(([k,l])=>`<button role="tab" type="button" aria-selected="${k===tab}" data-tab="${k}">${l}</button>`).join('');
   let h='';
-  if(tab==='profile')h=PF.map(([k,l,t])=>inp('profile',k,l,t,D.profile[k])).join('')+inp('root','footer','Footer text','',D.footer)+inp('root','highlightNames','Your name in author lists (comma separated, shown bold)','',(D.highlightNames||[]).join(', '));
+  if(tab==='connect')h=connectView();
+  else if(tab==='profile')h=PF.map(([k,l,t])=>inp('profile',k,l,t,D.profile[k])).join('')+inp('root','footer','Footer text','',D.footer)+inp('root','highlightNames','Your name in author lists (comma separated, shown bold)','',(D.highlightNames||[]).join(', '));
   else if(tab==='service')h=inp('root','review','Journals you review for (one per line)','lines',D.review)+'<h3 style="margin:22px 0 8px;font-size:16px">Memberships</h3>'+lst('memberships',openIdx)+'<h3 style="margin:22px 0 8px;font-size:16px">Languages</h3>'+lst('languages');
   else if(tab==='more')h=inp('root','interests','Research interests (one per line)','lines',D.interests)+inp('root','hobbies','Interests outside research (one per line)','lines',D.hobbies)+'<h3 style="margin:22px 0 8px;font-size:16px">Links</h3>'+lst('links',openIdx);
-  else if(tab==='help')h=`<p>Edits save in this browser as you type and show on the page at once. Visitors see them after you publish:</p><ol><li>Click <b>Download data.js</b> (or <b>Copy data.js</b> and paste it into the file).</li><li>Replace <code>data.js</code> in your site folder. Photos you uploaded are stored inside data.js; photos you referenced by file name (like <code>img/…</code>) must be in the folder.</li><li>In Netlify, open your site → <b>Deploys</b> → drag the whole folder onto the drop area.</li></ol><p>Then click <b>Discard my edits</b> so this browser shows the live version.</p><p class="note">Open the editor any time by adding <code>#edit</code> to your site address.</p><h3 style="font-size:16px">Current data.js (start)</h3><pre>${esc(out().slice(0,2500))}…</pre>`;
+  else if(tab==='help')h=`<p>Your edits save in this browser as you type and show here straight away. Visitors see them only after you click <b>Publish to live site</b>.</p><ol><li>Make your changes in any tab.</li><li>Click <b>Publish to live site</b>. Uploaded photos are saved to your site's <code>img</code> folder automatically.</li><li>Netlify rebuilds in about a minute; this panel tells you when the live site shows your changes.</li></ol><p class="note">Open the editor any time at your site address followed by <code>#admin</code>. On a new computer, sign in again on the Connection tab.</p><p class="note"><b>Download data.js</b> is a backup copy of all your content.</p>`;
   else h=lst(tab,openIdx);
   $('edBody').innerHTML=h;
 }
-function out(){return `/* Portfolio content. Edit with the site's editor (add #edit to the address) or by hand. */\nwindow.PORTFOLIO = ${JSON.stringify(D,null,2)};\n`}
+function out(){return `/* Portfolio content. Edit with the site's editor (your address followed by #admin) or by hand. */\nwindow.PORTFOLIO = ${JSON.stringify(D,null,2)};\n`}
 function setVal(p,k,v){if(p==='root')D[k]=v;else if(p==='profile')D.profile[k]=v;else{const [s,i]=p.split('.');D[s][+i][k]=v;const sm=document.querySelector(`#edBody [data-p="${p}"]`)?.closest('details')?.querySelector('summary');if(sm)sm.textContent=F[s].label(D[s][+i])}}
-function openEd(){const e=$('ed');e.hidden=false;requestAnimationFrame(()=>e.classList.add('open'));edRender();if(location.hash!=='#edit')history.replaceState(null,'','#edit')}
-function closeEd(){const e=$('ed');e.classList.remove('open');setTimeout(()=>e.hidden=true,300);if(location.hash==='#edit')history.replaceState(null,'',location.pathname+location.search)}
-$('openEd').onclick=openEd;$('closeEd').onclick=closeEd;
+function openEd(){const e=$('ed');e.hidden=false;requestAnimationFrame(()=>e.classList.add('open'));edRender();if(location.hash!=='#admin')history.replaceState(null,'','#admin')}
+function closeEd(){const e=$('ed');e.classList.remove('open');setTimeout(()=>e.hidden=true,300);if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search)}
+$('closeEd').onclick=closeEd;
 $('edTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;edRender()}});
 $('edBody').addEventListener('input',e=>{const t=e.target,p=t.dataset.p,k=t.dataset.k;if(!p||t.type==='file')return;if(t.value==='(uploaded image)')return;
   let v=t.type==='checkbox'?t.checked:t.value;
@@ -714,13 +721,58 @@ $('edBody').addEventListener('click',async e=>{const b=e.target.closest('button'
 $('dl').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out()],{type:'text/javascript'}));a.download='data.js';document.body.appendChild(a);a.click();a.remove();msg('Downloaded data.js. Replace the file on your site to publish. If nothing downloaded, use Copy data.js.')}catch(e){msg('Download was blocked here. Use Copy data.js instead.')}};
 $('cp').onclick=async()=>msg(await copy(out(),'Copied the full data.js. Paste it over your data.js file to publish.'));
 $('rs').onclick=()=>{if($('rs').dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}D=JSON.parse(JSON.stringify(base));D.profile??={};hasDraft=false;delete $('rs').dataset.sure;$('rs').textContent='Discard my edits';render();edRender();msg('Edits discarded. Showing the published data.js.')}else{$('rs').dataset.sure=1;$('rs').textContent='Click again to discard';setTimeout(()=>{delete $('rs').dataset.sure;$('rs').textContent='Discard my edits'},3000)}};
-addEventListener('hashchange',()=>{if(location.hash==='#edit')openEd()});
+addEventListener('hashchange',()=>{if(location.hash==='#admin')openEd()});
 addEventListener('keydown',e=>{
   if(!$('lb').hidden){if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')showLb(lbi-1);if(e.key==='ArrowRight')showLb(lbi+1);return}
   if(e.key!=='Escape')return;if(!$('modal').hidden)closePaper();else if($('ed').classList.contains('open'))closeEd()});
 
+
+/* ---------- owner sign-in and publishing (GitHub → Netlify) ---------- */
+function connectView(){const c=cfg();
+  if(c.token)return `<p>Signed in. Publishing to <b>${esc(c.repo)}</b> (branch <code>${esc(c.branch||'main')}</code>${c.dir?`, folder <code>${esc(c.dir)}</code>`:''}).</p><p class="note">Only this browser holds your key. Sign out on shared computers.</p><div class="row"><button class="sm danger" type="button" id="signOut">Sign out of this browser</button></div>`;
+  return `<p>This editor is for the site owner. Connect the GitHub repository that holds your site to edit and publish.</p>
+  <label for="cRepo">Repository (owner/name)</label><input id="cRepo" placeholder="yourname/umerhayat-portfolio" value="${esc(c.repo||'')}" autocomplete="off">
+  <label for="cBranch">Branch</label><input id="cBranch" value="${esc(c.branch||'main')}">
+  <label for="cDir">Folder inside the repository (leave empty if the site files are at the top)</label><input id="cDir" value="${esc(c.dir||'')}" placeholder="">
+  <label for="cTok">GitHub access key (fine-grained token)</label><input id="cTok" type="password" autocomplete="off">
+  <div class="row"><button class="sm go" type="button" id="signIn">Sign in</button></div><p class="note">The key is checked with GitHub and kept only in this browser.</p>`}
+async function gh(c,path,opt={}){return fetch('https://api.github.com/repos/'+c.repo+path,{...opt,headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}})}
+const encP=p=>p.split('/').map(encodeURIComponent).join('/');
+const fp=(c,f)=>(c.dir?c.dir.replace(/^\/+|\/+$/g,'')+'/':'')+f;
+async function sha(c,f){const r=await gh(c,'/contents/'+encP(fp(c,f))+'?ref='+encodeURIComponent(c.branch||'main'));if(r.status===404)return null;if(!r.ok)throw new Error('GitHub said '+r.status+' reading '+f);return (await r.json()).sha}
+async function putFile(c,f,b64,message,onlyNew){let s0=await sha(c,f);if(s0&&onlyNew)return;
+  for(let t=0;t<2;t++){const r=await gh(c,'/contents/'+encP(fp(c,f)),{method:'PUT',body:JSON.stringify({message,content:b64,branch:c.branch||'main',...(s0?{sha:s0}:{})})});if(r.ok)return;if(r.status===409||r.status===422){s0=await sha(c,f);continue}throw new Error('GitHub said '+r.status+' saving '+f)}}
+const b64txt=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
+async function hashOf(str){const d=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(str));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,12)}
+function walk(o,fn){if(Array.isArray(o))o.forEach((v,i)=>{if(typeof v==='string')o[i]=fn(v);else if(v&&typeof v==='object')walk(v,fn)});else if(o&&typeof o==='object')for(const k in o){const v=o[k];if(typeof v==='string')o[k]=fn(v);else if(v&&typeof v==='object')walk(v,fn)}}
+let publishing=false;
+async function publish(){const c=cfg();if(!c.token){tab='connect';edRender();msg('Sign in first.');return}if(publishing)return;publishing=true;$('pub').disabled=true;
+  try{
+    const imgs=[];walk(D,v=>{if(/^data:image\//.test(v))imgs.push(v);return v});
+    const map=new Map();let k=0;
+    for(const u of [...new Set(imgs)]){k++;msg(`Uploading photo ${k} of ${new Set(imgs).size}…`);const ext=(u.match(/^data:image\/(\w+)/)||[])[1]||'jpg',name=`img/u-${await hashOf(u)}.${ext==='jpeg'?'jpg':ext}`;await putFile(c,name,u.split(',')[1],'Add photo',true);map.set(u,name)}
+    walk(D,v=>map.get(v)||v);
+    const stamp=new Date().toISOString();D.updated=stamp;
+    msg('Saving your content…');await putFile(c,'data.js',b64txt(out()),'Update portfolio content');
+    try{localStorage.removeItem(KEY)}catch(e){}hasDraft=false;{const snap=JSON.parse(JSON.stringify(D));for(const k of Object.keys(base))delete base[k];Object.assign(base,snap);D=JSON.parse(JSON.stringify(snap))}render();edRender();
+    msg('Published. Netlify is rebuilding your site…');watchLive(stamp);
+  }catch(e){msg('Not published: '+(e.message||e)+'. Check your connection and key, then try again. Your edits are still saved here.');save()}
+  finally{publishing=false;$('pub').disabled=false}}
+function watchLive(stamp){if(location.protocol==='file:'||/claude/.test(location.hostname)){msg('Published to GitHub. Your Netlify site updates in about a minute.');return}
+  const t0=Date.now();const tick=async()=>{try{const r=await fetch('data.js?t='+Date.now(),{cache:'no-store'});if(r.ok&&(await r.text()).includes(stamp)){msg('Live ✓ Your site now shows these changes.');return}}catch(e){}
+    const s=Math.round((Date.now()-t0)/1000);if(s>240){msg('Published. Netlify is taking longer than usual; refresh your site in a few minutes.');return}msg(`Published. Waiting for Netlify to update your live site… ${s}s`);setTimeout(tick,5000)};setTimeout(tick,5000)}
+$('pub').onclick=publish;
+$('edBody').addEventListener('click',async e=>{
+  if(e.target.id==='signOut'){try{localStorage.removeItem(CFGK);localStorage.removeItem(KEY)}catch(x){}D=JSON.parse(JSON.stringify(base));D.profile??={};hasDraft=false;render();tab='connect';edRender();msg('Signed out of this browser.')}
+  if(e.target.id==='signIn'){const c={repo:$('cRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/$/,''),branch:$('cBranch').value.trim()||'main',dir:$('cDir').value.trim(),token:$('cTok').value.trim()};
+    if(!/^[\w.-]+\/[\w.-]+$/.test(c.repo)||!c.token){msg('Enter the repository as owner/name and paste your access key.');return}
+    msg('Checking with GitHub…');try{const r=await gh(c,'');if(!r.ok)throw new Error(r.status===404?'repository not found, or the key has no access to it':'GitHub said '+r.status);const j=await r.json();if(j.permissions&&!j.permissions.push)throw new Error('this key can read but not write to the repository');
+      const s1=await sha(c,'data.js');if(!s1)throw new Error('no data.js found in that repository'+(c.dir?' folder':'')+'. Check the folder setting');
+      localStorage.setItem(CFGK,JSON.stringify(c));tab='publications';edRender();msg('Signed in. You can edit and publish now.')}catch(x){msg('Could not sign in: '+(x.message||x)+'.')}}
+});
+
 render();onScroll();netLoop();
-if(location.hash==='#edit')openEd();
+if(location.hash==='#admin')openEd();
 }
 </script>
 </body>
