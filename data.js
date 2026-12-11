@@ -36,10 +36,6 @@ window.PORTFOLIO = {
     {
       "label": "YouTube",
       "url": "https://www.youtube.com/@oomarcassi6116"
-    },
-    {
-      "label": "Instagram",
-      "url": "https://www.instagram.com/oomar_cassi"
     }
   ],
   "interests": [
